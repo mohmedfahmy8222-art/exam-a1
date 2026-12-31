@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAY IT AMERICAN – Elementary A1 → A2 Final Assessment</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            siaBlue: {
+              DEFAULT: '#0A2463',
+              mid: '#1E3A8A',
+              dark: '#06163D',
+              light: '#EFF6FF'
+            },
+            siaRed: {
+              DEFAULT: '#D90429',
+              hover: '#B90322',
+              light: '#FFF1F2'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      background-color: #F3F6FA;
+      color: #0F172A;
+    }
+    .american-bar {
+      background: repeating-linear-gradient(
+        90deg,
+        #D90429 0px, #D90429 18px,
+        #FFFFFF 18px, #FFFFFF 36px,
+        #0A2463 36px, #0A2463 54px
+      );
+      height: 5px;
+      width: 100%;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover {
+      border-color: #1E3A8A;
+      background-color: #F8FAFC;
+    }
+    .option-card.selected {
+      border-color: #0A2463;
+      background-color: #EFF6FF;
+      box-shadow: 0 0 0 2px rgba(10, 36, 99, 0.15);
+    }
+    .option-card.selected .opt-letter {
+      background-color: #0A2463;
+      color: #FFFFFF;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      header { position: static !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top American Accent Strip -->
+  <div class="american-bar no-print"></div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-siaBlue text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white shadow-md relative overflow-hidden flex items-center justify-center shrink-0">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-siaRed"></div>
+          <span class="font-black text-siaBlue text-lg tracking-tighter mt-1">SIA</span>
+          <i class="fa-solid fa-star text-siaRed text-[8px] absolute bottom-1 right-1"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-xl tracking-wide leading-tight">SAY IT AMERICAN</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-siaRed text-white">Official Portal</span>
+          </div>
+          <p class="text-xs sm:text-sm text-blue-200 font-medium">A1 → A2 Entry Level – Elementary Final Assessment</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 no-print">
+        <div class="hidden sm:flex items-center gap-2 bg-siaBlue-dark/60 border border-blue-800/60 rounded-full px-3 py-1.5 text-xs font-semibold text-blue-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="saveStatusText">Auto-Save Ready</span>
+        </div>
+        <button id="btnHeaderJumpResult" type="button" class="hidden bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <i class="fa-solid fa-chart-pie text-emerald-300"></i>
+          <span>Score Summary</span>
+        </button>
+        <button id="btnTeacherPortal" type="button" class="bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-siaRed"></i>
+          <span id="btnTeacherPortalLabel">Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Exam Progress & Timer Bar (only during active exam) -->
+  <div id="examStickyBar" class="hidden sticky top-[76px] z-30 bg-white border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="bg-siaBlue-light text-siaBlue px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 max-w-[160px] sm:max-w-[240px]">
+          <i class="fa-solid fa-graduation-cap shrink-0"></i>
+          <span id="barStudentName" class="truncate">Student</span>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold text-slate-600 whitespace-nowrap">
+          Answered: <span id="answeredCount" class="text-siaBlue font-extrabold">0</span> / <span id="totalQSticky">160</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="timerContainer" class="bg-slate-100 border border-slate-200 rounded-xl px-3 sm:px-3.5 py-1.5 font-mono font-extrabold text-sm sm:text-lg text-siaBlue flex items-center gap-2">
+          <i class="fa-regular fa-clock text-siaRed"></i>
+          <span id="timerDisplay">120:00</span>
+        </div>
+        <button id="btnTopSubmit" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 active:scale-[0.98]">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Exam</span>
+        </button>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-slate-100">
+      <div id="progressBarFill" class="h-full bg-gradient-to-r from-siaBlue to-siaRed transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: STUDENT START SCREEN -->
+    <section id="viewStudentStart" class="max-w-2xl mx-auto fade-in">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+        <!-- Gradient Hero Banner -->
+        <div class="relative overflow-hidden bg-gradient-to-br from-siaBlue via-siaBlue-mid to-siaBlue-dark text-white p-6 sm:p-8">
+          <div class="w-40 h-40 rounded-full bg-white/5 absolute -right-8 -top-8 pointer-events-none"></div>
+          <div class="w-28 h-28 rounded-full bg-siaRed/20 absolute right-12 -bottom-10 pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-siaRed text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+              <i class="fa-solid fa-award"></i>
+              Official Final Assessment
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight mt-3">
+              Elementary A1 → A2 Final Exam
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base mt-2 leading-relaxed">
+              Welcome to your final Vocabulary &amp; Grammar assessment. Read each question carefully and select the best single answer (A, B, C, or D). Instant auto-correction is shown immediately after you submit.
+            </p>
+
+            <!-- 3-Column Quick Stats Row -->
+            <div class="border-t border-white/15 pt-5 mt-6 grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                <p class="text-[10px] sm:text-xs text-blue-200 uppercase font-semibold tracking-wider">Duration</p>
+                <p class="text-sm sm:text-lg font-black mt-0.5">120 Mins</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                <p class="text-[10px] sm:text-xs text-blue-200 uppercase font-semibold tracking-wider">Questions</p>
+                <p class="text-sm sm:text-lg font-black mt-0.5">160 Qs</p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 text-center">
+                <p class="text-[10px] sm:text-xs text-blue-200 uppercase font-semibold tracking-wider">Total Marks</p>
+                <p class="text-sm sm:text-lg font-black mt-0.5">80 Pts</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Details Form -->
+        <form id="startForm" class="p-6 sm:p-8 space-y-5" novalidate>
+          <div>
+            <label for="inputName" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Full Name <span class="text-siaRed">*</span>
+            </label>
+            <div class="relative">
+              <i class="fa-solid fa-user text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="inputName" type="text" placeholder="Enter your full name" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-sm font-medium transition">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputPhone" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Phone / WhatsApp <span class="text-siaRed">*</span>
+              </label>
+              <div class="relative">
+                <i class="fa-brands fa-whatsapp text-emerald-500 text-base absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="inputPhone" type="tel" placeholder="01X XXXX XXXX" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-sm font-medium transition">
+              </div>
+            </div>
+            <div>
+              <label for="inputGroup" class="block text-sm font-bold text-slate-800 mb-1.5">
+                Group / Schedule <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <div class="relative">
+                <i class="fa-solid fa-users text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="inputGroup" type="text" placeholder="e.g. Sun/Wed 7 PM" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-sm font-medium transition">
+              </div>
+            </div>
+          </div>
+
+          <!-- Instructions Box -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 space-y-2">
+            <p class="font-bold flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-amber-600"></i>
+              Examination Instructions
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-amber-900/90">
+              <li>Part 1 covers <strong>Vocabulary (Q1–100)</strong> and Part 2 covers <strong>Grammar (Q101–160)</strong>.</li>
+              <li>Each question carries <strong>0.5 mark</strong> (Total: <strong>80 marks</strong>). Choose only <strong>ONE</strong> correct answer (A, B, C, or D).</li>
+              <li>Your answers are saved automatically in your browser while you work.</li>
+              <li><strong>One Attempt Only:</strong> Each student may take this exam <strong>once</strong>. You cannot retake it after submitting.</li>
+              <li>When the 120-minute timer reaches <strong>00:00</strong>, your exam submits automatically.</li>
+              <li>After submitting, you will immediately see your full score, section breakdown, and model answers.</li>
+            </ul>
+          </div>
+
+          <p id="formError" class="hidden text-xs sm:text-sm font-bold text-siaRed bg-siaRed-light border border-siaRed/20 rounded-xl px-4 py-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="formErrorText">Please enter your full name and phone number.</span>
+          </p>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-siaRed hover:bg-siaRed-hover text-white font-extrabold text-base sm:text-lg shadow-lg shadow-siaRed/25 transition active:scale-[0.99] flex items-center justify-center gap-2.5">
+            <span>Start Final Assessment</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE EXAM -->
+    <section id="viewStudentExam" class="hidden max-w-4xl mx-auto space-y-6 fade-in">
+      <!-- Quick-Jump Section Pills -->
+      <div id="sectionPillsContainer" class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Parts:</span>
+          <button type="button" data-jump="part-vocab" class="jump-btn px-3 py-1.5 rounded-full text-xs font-bold bg-siaBlue text-white hover:bg-siaBlue-mid transition">
+            PART 1 – VOCABULARY (100 Qs)
+          </button>
+          <button type="button" data-jump="part-grammar" class="jump-btn px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-siaBlue hover:text-white transition">
+            PART 2 – GRAMMAR (60 Qs)
+          </button>
+          <button type="button" id="btnJumpUnanswered" class="ml-auto px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            <span>Next Unanswered</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
+          <label for="sessionJumpSelect" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Jump to topic:</label>
+          <select id="sessionJumpSelect" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-siaBlue outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Questions Rendered Here -->
+      <div id="examQuestionsContainer" class="space-y-6"></div>
+
+      <!-- Bottom Submit Bar -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Ready to finish your exam?</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            You answered <strong id="bottomAnsweredCount" class="text-siaBlue">0</strong> of <strong id="totalQBottom">160</strong> questions. Review your answers before submitting.
+          </p>
+        </div>
+        <button id="btnBottomSubmit" type="button" class="w-full sm:w-auto bg-siaBlue hover:bg-siaBlue-mid text-white px-8 py-3.5 rounded-2xl font-extrabold shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Final Answers</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DETAILED AUTO-GRADED RESULTS -->
+    <section id="viewStudentResult" class="hidden max-w-4xl mx-auto space-y-6 fade-in">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+        <!-- Banner Header -->
+        <div id="resultBannerHeader" class="bg-siaBlue text-white p-6 sm:p-8 text-center relative overflow-hidden">
+          <div class="w-40 h-40 rounded-full bg-white/5 absolute -left-8 -top-8 pointer-events-none"></div>
+          <div class="w-32 h-32 rounded-full bg-siaRed/20 absolute -right-6 -bottom-10 pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <span id="resultStatusBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-sm">
+              <i class="fa-solid fa-check-circle"></i>
+              PASSED
+            </span>
+            <h2 id="resStudentName" class="text-2xl sm:text-3xl font-black tracking-tight mt-3">Student Name</h2>
+            <p id="resStudentMeta" class="text-blue-200 text-xs sm:text-sm font-medium mt-1">SAY IT AMERICAN – Elementary A1 → A2 Final Assessment</p>
+
+            <!-- 4-Column Metric Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto mt-6">
+              <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Total Score</p>
+                <p id="resTotalScore" class="text-xl sm:text-2xl font-black mt-1">0 / 80</p>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Percentage</p>
+                <p id="resPercentage" class="text-xl sm:text-2xl font-black mt-1">0%</p>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Time Taken</p>
+                <p id="resTimeTaken" class="text-xl sm:text-2xl font-black mt-1 font-mono">00:00</p>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Result Breakdown</p>
+                <p id="resCorrectWrong" class="text-sm sm:text-base font-black mt-2 text-emerald-300">0 ✓ / 0 ✗</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="bg-slate-50 border-b border-slate-200 p-5 sm:p-6 flex flex-wrap items-center justify-center gap-3 no-print">
+          <button id="btnWhatsAppShare" type="button" class="px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Send Result via WhatsApp</span>
+          </button>
+          <button id="btnCopyReport" type="button" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm transition flex items-center gap-2">
+            <i class="fa-regular fa-copy"></i>
+            <span id="copyReportLabel">Copy Formatted Report</span>
+          </button>
+          <button id="btnPrintResult" type="button" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-print"></i>
+            <span>Print Report</span>
+          </button>
+
+        </div>
+
+        <!-- Performance by Section -->
+        <div class="p-6 sm:p-8 space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-siaBlue"></i>
+            Performance by Section
+          </h3>
+          <div id="resPartSummary" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          <div class="pt-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Detailed Topic Breakdown</h4>
+            <div id="resTopicBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review Card -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-siaRed"></i>
+            Detailed Answer Review (Auto-Check)
+          </h3>
+          <div class="flex flex-wrap items-center gap-1.5 no-print" id="reviewFilterBar">
+            <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-siaBlue text-white transition">All (160)</button>
+            <button type="button" data-filter="wrong" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-siaRed-light hover:text-siaRed transition">Wrong</button>
+            <button type="button" data-filter="correct" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">Correct</button>
+            <button type="button" data-filter="unanswered" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition">Unanswered</button>
+          </div>
+        </div>
+        <div id="resDetailedReview" class="space-y-3"></div>
+      </div>
+    </section>
+
+  
+    <!-- VIEW 4: TEACHER LOGIN -->
+    <section id="viewTeacherLogin" class="hidden max-w-md mx-auto fade-in">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-siaBlue text-white p-6 text-center space-y-2">
+          <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mx-auto">
+            <i class="fa-solid fa-user-shield text-2xl text-siaRed"></i>
+          </div>
+          <h2 class="text-xl font-black tracking-tight">Teacher Dashboard</h2>
+          <p class="text-xs text-blue-200">Sign in with your teacher Firebase account to view all student scores &amp; analytics.</p>
+        </div>
+        <form id="teacherLoginForm" class="p-6 space-y-4" novalidate>
+          <div>
+            <label for="inputTeacherEmail" class="block text-sm font-bold text-slate-800 mb-1.5">Teacher Email</label>
+            <input id="inputTeacherEmail" type="email" autocomplete="username" placeholder="Enter your teacher email" value="mohmedfahmy8222@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-sm font-medium transition">
+          </div>
+          <div>
+            <label for="inputTeacherPass" class="block text-sm font-bold text-slate-800 mb-1.5">Password</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="inputTeacherPass" type="password" autocomplete="current-password" placeholder="Enter your Firebase password" class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 focus:border-siaBlue focus:ring-2 focus:ring-siaBlue/20 outline-none text-sm font-medium transition">
+              <button id="btnTogglePass" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5">Sign in with the email and password you created in Firebase Authentication.</p>
+          </div>
+          <p id="teacherLoginError" class="hidden text-xs font-bold text-siaRed bg-siaRed-light border border-siaRed/20 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <span>Incorrect password. Please try again.</span>
+          </p>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-siaBlue hover:bg-siaBlue-mid text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Unlock Dashboard</span>
+          </button>
+          <button id="btnBackToStudentFromLogin" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            Back to Student Exam
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TEACHER DASHBOARD -->
+    <section id="viewAdminDashboard" class="hidden max-w-6xl mx-auto space-y-6 fade-in">
+      <!-- Top Bar -->
+      <div class="bg-siaBlue text-white rounded-3xl p-6 shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-siaRed text-white text-[10px] font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-shield-halved"></i> Admin Portal
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black mt-1.5">SAY IT AMERICAN – Teacher Dashboard</h2>
+          <p class="text-xs sm:text-sm text-blue-200 mt-0.5">Track submissions, scores, weak topics, and export Excel/CSV reports.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnDashRefresh" type="button" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Sync / Refresh</span>
+          </button>
+          <button id="btnDashExportCsv" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-file-csv"></i>
+            <span>Export CSV</span>
+          </button>
+          <button id="btnDashLogout" type="button" class="px-4 py-2 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white text-xs sm:text-sm font-bold transition flex items-center gap-2">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Lock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cloud Status Banner -->
+      <div id="cloudStatusBanner" class="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-amber-900">
+        <div class="flex items-center gap-2.5">
+          <i id="cloudStatusIcon" class="fa-solid fa-database text-amber-600 text-base"></i>
+          <span id="cloudStatusText"><strong>Firebase Database:</strong> Student results are saved to your Firestore project.</span>
+        </div>
+        <button id="btnOpenCloudTab" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition shrink-0">
+          Setup Cloud Database
+        </button>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-dash-tab="results" class="dash-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-siaBlue text-white transition flex items-center gap-2 shadow-sm">
+          <i class="fa-solid fa-table"></i>
+          <span>Results (النتائج)</span>
+        </button>
+        <button type="button" data-dash-tab="editor" class="dash-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-file-pen text-siaRed"></i>
+          <span>Exam &amp; Questions (الامتحان)</span>
+        </button>
+        <button type="button" data-dash-tab="analytics" class="dash-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Weak Topics</span>
+        </button>
+        <button type="button" data-dash-tab="cloud" class="dash-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Database Setup</span>
+        </button>
+      </div>
+
+      <!-- KPI Row -->
+      <div id="dashKpiRow" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Submissions</p>
+          <p id="kpiTotal" class="text-2xl font-black text-siaBlue mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Average Score</p>
+          <p id="kpiAvg" class="text-2xl font-black text-slate-900 mt-1">0%</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pass Rate (&ge;60%)</p>
+          <p id="kpiPassRate" class="text-2xl font-black text-emerald-600 mt-1">0%</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Highest Score</p>
+          <p id="kpiHighest" class="text-2xl font-black text-siaBlue mt-1">0 / 80</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm col-span-2 lg:col-span-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Avg. Time</p>
+          <p id="kpiAvgTime" class="text-2xl font-black text-slate-700 font-mono mt-1">00:00</p>
+        </div>
+      </div>
+
+      <!-- TAB 1: STUDENT RESULTS TABLE -->
+      <div id="dashTabResults" class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
+            <input id="dashSearchInput" type="text" placeholder="Search by student name, phone, or group..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 focus:border-siaBlue outline-none text-xs sm:text-sm font-medium">
+          </div>
+          <select id="dashStatusFilter" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 outline-none">
+            <option value="all">All Statuses</option>
+            <option value="excellent">Excellent (&ge;85%)</option>
+            <option value="passed">Passed (60–84%)</option>
+            <option value="review">Needs Review (&lt;60%)</option>
+          </select>
+          <select id="dashSortSelect" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 outline-none">
+            <option value="newest">Newest First</option>
+            <option value="highest">Highest Score</option>
+            <option value="lowest">Lowest Score</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3">Student</th>
+                <th class="px-4 py-3">Group</th>
+                <th class="px-4 py-3">Score</th>
+                <th class="px-4 py-3">Vocab / Gram</th>
+                <th class="px-4 py-3">Time</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3">Submitted</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dashTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+        <div id="dashEmptyState" class="hidden py-14 px-6 text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+            <i class="fa-solid fa-inbox text-xl"></i>
+          </div>
+          <p class="font-bold text-slate-700">No submissions yet</p>
+          <p class="text-xs text-slate-400">Student results will appear here automatically once they submit the exam.</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK TOPICS ANALYTICS -->
+      <div id="dashTabAnalytics" class="hidden bg-white rounded-3xl border border-slate-200 shadow-md p-6 space-y-5">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+            <i class="fa-solid fa-chart-simple text-siaRed"></i>
+            Class Performance by Topic (Sorted Weakest → Strongest)
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">Shows which vocabulary sessions and grammar points your students struggle with most.</p>
+        </div>
+        <div id="dashTopicAnalyticsList" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB: QUESTION EDITOR -->
+      <div id="dashTabEditor" class="hidden bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-siaBlue"></i>
+              Question Editor &amp; Image Manager
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Edit any question, add/upload images, duplicate or add new questions. Click <strong>Download Ready HTML</strong> when finished to upload straight to GitHub Pages.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnPreviewExamLive" type="button" class="px-3.5 py-2 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-eye"></i>
+              <span>Preview Exam</span>
+            </button>
+            <button id="btnAddNewQuestion" type="button" class="px-3.5 py-2 rounded-xl bg-siaBlue hover:bg-siaBlue-mid text-white text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add Question</span>
+            </button>
+            <button id="btnDownloadUpdatedHtml" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-download"></i>
+              <span>Download Ready HTML</span>
+            </button>
+            <button id="btnResetQuestions" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-xs"></i>
+            <input id="editorSearchInput" type="text" placeholder="Search question text, number, or topic..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-siaBlue outline-none text-xs font-medium">
+          </div>
+          <select id="editorPartFilter" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 outline-none">
+            <option value="all">All Parts</option>
+            <option value="vocab">Vocabulary Only</option>
+            <option value="grammar">Grammar Only</option>
+            <option value="with_image">With Images Only</option>
+          </select>
+          <span id="editorCountBadge" class="px-3 py-1.5 rounded-full bg-siaBlue-light text-siaBlue text-xs font-extrabold">160 Qs</span>
+        </div>
+
+        <div id="editorQuestionList" class="space-y-3"></div>
+      </div>
+
+      <!-- Question Edit Modal -->
+      <div id="questionEditModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+          <div class="bg-siaBlue text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+            <h3 id="qeModalTitle" class="font-extrabold text-base sm:text-lg">Edit Question</h3>
+            <button id="btnCloseQeModal" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <form id="questionEditForm" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+            <input id="qeIndex" type="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Part</label>
+                <select id="qePart" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:border-siaBlue outline-none">
+                  <option value="vocab">Part 1 – Vocabulary</option>
+                  <option value="grammar">Part 2 – Grammar</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Topic / Session Name</label>
+                <input id="qeSession" type="text" placeholder="e.g. Session 1 – Jobs" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium focus:border-siaBlue outline-none" required>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Question Text</label>
+              <textarea id="qeStem" rows="3" placeholder="Enter question stem..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:border-siaBlue outline-none" required></textarea>
+            </div>
+
+            <!-- Image Attachment Section -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                  <i class="fa-regular fa-image text-siaBlue"></i> Question Image (Optional)
+                </label>
+                <div class="flex items-center gap-2">
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-siaBlue-light hover:bg-blue-100 text-siaBlue font-bold text-xs transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Upload Image</span>
+                    <input id="qeImageFile" type="file" accept="image/*" class="hidden">
+                  </label>
+                  <button id="btnQeRemoveImage" type="button" class="hidden px-3 py-1.5 rounded-xl bg-siaRed-light hover:bg-red-100 text-siaRed font-bold text-xs transition">
+                    Remove
+                  </button>
+                </div>
+              </div>
+              <input id="qeImageUrl" type="url" placeholder="Or paste an image URL (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono focus:border-siaBlue outline-none">
+              <div id="qeImagePreviewWrap" class="hidden rounded-xl border border-slate-200 bg-white p-2 text-center">
+                <img id="qeImagePreview" src="" alt="Question preview" class="max-h-48 max-w-full mx-auto rounded-lg object-contain">
+              </div>
+            </div>
+
+            <!-- Options A-D -->
+            <div class="space-y-2.5">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Answer Options (A–D) &amp; Correct Answer</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="qeCorrect" value="A" class="w-4 h-4 accent-emerald-600 shrink-0" title="Mark A as correct">
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 text-siaBlue font-black text-xs flex items-center justify-center shrink-0">A</span>
+                  <input id="qeOptA" type="text" required class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:border-siaBlue outline-none">
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="qeCorrect" value="B" class="w-4 h-4 accent-emerald-600 shrink-0" title="Mark B as correct">
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 text-siaBlue font-black text-xs flex items-center justify-center shrink-0">B</span>
+                  <input id="qeOptB" type="text" required class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:border-siaBlue outline-none">
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="qeCorrect" value="C" class="w-4 h-4 accent-emerald-600 shrink-0" title="Mark C as correct">
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 text-siaBlue font-black text-xs flex items-center justify-center shrink-0">C</span>
+                  <input id="qeOptC" type="text" required class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:border-siaBlue outline-none">
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="radio" name="qeCorrect" value="D" class="w-4 h-4 accent-emerald-600 shrink-0" title="Mark D as correct">
+                  <span class="w-6 h-6 rounded-lg bg-slate-100 text-siaBlue font-black text-xs flex items-center justify-center shrink-0">D</span>
+                  <input id="qeOptD" type="text" required class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:border-siaBlue outline-none">
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-400">Select the green circle next to the <strong>correct answer</strong>.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-slate-100">
+              <button id="btnCancelQe" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Cancel</button>
+              <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-siaBlue hover:bg-siaBlue-mid text-white font-extrabold text-sm shadow-md transition">Save Question</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: CLOUD DATABASE SETUP -->
+      <div id="dashTabCloud" class="hidden bg-white rounded-3xl border border-slate-200 shadow-md p-6 space-y-4">
+        <h3 class="font-extrabold text-slate-900">Firebase Database</h3>
+        <p class="text-sm text-slate-600">Student submissions are stored in your Firebase Cloud Firestore project <strong>a1-level</strong>, in the <code>exam_results</code> collection. Only the authenticated teacher account can read the submissions.</p>
+        <p id="firebaseConnectionStatus" class="text-sm font-bold text-amber-700">Checking Firebase connection…</p>
+        <p class="text-xs text-slate-500">Use the Refresh button to load the latest submissions. Do not share your teacher password.</p>
+      </div>
+    </section>
+
+    <!-- Student Detail Modal (Teacher View) -->
+    <div id="studentDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+        <div class="bg-siaBlue text-white px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+          <div class="min-w-0">
+            <h3 id="sdmName" class="font-extrabold text-lg truncate">Student Report</h3>
+            <p id="sdmMeta" class="text-xs text-blue-200 truncate"></p>
+          </div>
+          <button id="btnCloseSdm" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="sdmBody" class="p-6 overflow-y-auto space-y-5 flex-1"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- In-page Submit Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 p-6 sm:p-7 space-y-4 fade-in">
+      <div class="flex items-start gap-3">
+        <div id="modalIconWrap" class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-circle-exclamation text-xl"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle" class="font-extrabold text-slate-900 text-lg">Submit Exam?</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button id="modalBtnReview" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+          Go Back &amp; Review
+        </button>
+        <button id="modalBtnConfirm" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-siaRed hover:bg-siaRed-hover text-white font-extrabold text-sm shadow-md transition">
+          Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 no-print">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p><strong>SAY IT AMERICAN</strong> &copy; 2026. All Rights Reserved.</p>
+      <p>Elementary A1 → A2 Entry Level Final Assessment &middot; Auto-Correction Edition</p>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAAiJarGlwww9CFX0TGRP4lFE4C7MT146g",
+      authDomain: "a1-level.firebaseapp.com",
+      projectId: "a1-level",
+      storageBucket: "a1-level.firebasestorage.app",
+      messagingSenderId: "965394772963",
+      appId: "1:965394772963:web:ff121874936c5dd866e6d6",
+      measurementId: "G-63FTS1J10"
+    };
+    const FIRESTORE_COLLECTION = 'exam_results';
+    let firebaseReady = false;
+    let firebaseAuth = null;
+    let firebaseDb = null;
+
+    const DEFAULT_EXAM_QUESTIONS = [{"num": 1, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 1 – Jobs", "stem": "My uncle designs houses and other buildings. He decides what they should look like before people build them. He is ______.", "options": ["an administrator", "a pilot", "an architect", "a builder"], "answer": "C"}, {"num": 2, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 1 – Jobs", "stem": "My sister works at an animal hospital. She examines sick animals and gives them medical care. She's ______.", "options": ["a vet", "a dentist", "a lawyer", "a hairdresser"], "answer": "A"}, {"num": 3, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 1 – Jobs", "stem": "My brother works on an airplane. He welcomes passengers, serves them and makes sure they are comfortable during the flight. He's ______.", "options": ["a flight attendant", "a soldier", "a pilot", "a tour guide"], "answer": "A"}, {"num": 4, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 1 – Jobs", "stem": "Which job is correctly matched with its description?", "options": ["An administrator – someone who cuts and styles hair.", "A builder – someone who shows tourists around a city.", "A lawyer – someone who represents people in court.", "A salesperson – someone who gives legal advice."], "answer": "C"}, {"num": 5, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 2 – Clothes & Accessories", "stem": "It's cold outside, so take your ______. You need to keep your head warm.", "options": ["green backpack", "winter hat", "sneakers", "shoulder bag"], "answer": "B"}, {"num": 6, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 2 – Clothes & Accessories", "stem": "She put her phone and wallet in her ______ and carried it over one shoulder.", "options": ["denim jacket", "boots", "winter hat", "shoulder bag"], "answer": "D"}, {"num": 7, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 2 – Clothes & Accessories", "stem": "Which sentence uses the vocabulary correctly?", "options": ["He put on his sneakers and carried his green backpack.", "He put on his denim jacket to keep his head warm.", "He wore his winter hat because it was very hot outside.", "She put her wallet inside her denim jacket and carried it over one shoulder."], "answer": "A"}, {"num": 8, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 3 – Family & Relationships", "stem": "My brother's daughter is my ______.", "options": ["cousin", "nephew", "granddaughter", "niece"], "answer": "D"}, {"num": 9, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 3 – Family & Relationships", "stem": "My wife's father is my ______.", "options": ["brother-in-law", "grandfather", "father-in-law", "stepfather"], "answer": "C"}, {"num": 10, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 3 – Family & Relationships", "stem": "My father's second wife, who isn't my mother, is my ______.", "options": ["mother-in-law", "sister-in-law", "grandmother", "stepmother"], "answer": "D"}, {"num": 11, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 3 – Family & Relationships", "stem": "My sister's husband is my ______.", "options": ["half-brother", "son-in-law", "stepson", "brother-in-law"], "answer": "D"}, {"num": 12, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 3 – Family & Relationships", "stem": "My aunt and uncle's children are my ______. My brother and sister are my ______.", "options": ["relatives / parents", "cousins / siblings", "nephews / nieces", "grandchildren / children"], "answer": "B"}, {"num": 13, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 3 – Family & Relationships", "stem": "Which group contains only family relationship words?", "options": ["uncle – aunt – balcony – cousin", "husband – wife – parents – children", "nephew – niece – wardrobe – siblings", "stepfather – grandmother – airport – brother-in-law"], "answer": "B"}, {"num": 14, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 4 – Daily Routines & Activities", "stem": "Before going to work, Sarah ______ and puts on her clothes.", "options": ["does the laundry", "does research", "gets dressed", "spends time"], "answer": "C"}, {"num": 15, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 4 – Daily Routines & Activities", "stem": "My father needs to ______ because his beard is getting too long.", "options": ["take the dog for a walk", "have a shave", "put on makeup", "have a bath"], "answer": "B"}, {"num": 16, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 4 – Daily Routines & Activities", "stem": "I can't talk now. I'm ______ with a customer.", "options": ["on the phone", "doing the laundry", "getting dressed", "having a bath"], "answer": "A"}, {"num": 17, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 4 – Daily Routines & Activities", "stem": "I need to ______ for my university project. I also need to ______ before it gets dark.", "options": ["put on makeup / have a shave", "do the laundry / spend time", "get dressed / be on the phone", "do research / take the dog for a walk"], "answer": "D"}, {"num": 18, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 5 – Frequency Expressions", "stem": "We have English lessons on Monday, Wednesday and Friday. We meet ______.", "options": ["every day", "three times a week", "every year", "four times a year"], "answer": "B"}, {"num": 19, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 5 – Frequency Expressions", "stem": "My parents visit their relatives once a year. They visit them ______.", "options": ["every day", "every week", "three times a week", "every year"], "answer": "D"}, {"num": 20, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 5 – Frequency Expressions", "stem": "I ______ eat fast food. I prefer homemade food, but sometimes I order a burger.", "options": ["every day", "often", "three times a week", "hardly ever"], "answer": "D"}, {"num": 21, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 5 – Frequency Expressions", "stem": "Which sentence uses the frequency expression correctly?", "options": ["We meet three times a week; we meet once a month.", "I go to the gym every day, so I go once a year.", "She often visits her friends; she sees them quite regularly.", "He hardly ever works; he works every single day."], "answer": "C"}, {"num": 22, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "We were late for the airport, so we decided to ______ instead of waiting for the bus.", "options": ["tell somebody a secret", "call a taxi", "paint a picture", "run a marathon"], "answer": "B"}, {"num": 23, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "I couldn't ______ in the car park, so I had to park somewhere else.", "options": ["hear a noise", "find a parking space", "look for somebody's name", "read and write music"], "answer": "B"}, {"num": 24, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "My friend told me something private. I promised not to ______.", "options": ["tell anybody his secret", "run a race", "call a taxi", "forget his name"], "answer": "A"}, {"num": 25, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "Which sentence uses the expressions correctly?", "options": ["I couldn't find a parking space, so I remembered somebody's name.", "I wanted to keep it private, so I told everybody his secret.", "I tried to do something difficult, and my friend helped me.", "I wanted to leave early, so I forgot to run a marathon."], "answer": "C"}, {"num": 26, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "My sister is interested in music and art. She can ______, and she also enjoys ______.", "options": ["hear a noise / forgetting a name", "run a marathon / telling a secret", "find a parking space / calling a taxi", "read and write music / painting a picture"], "answer": "D"}, {"num": 27, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "Which group contains activities connected with art and creativity?", "options": ["draw cartoons – take artistic photos – design website logos", "call a taxi – find a parking space – run a race", "do a winter sport – look for somebody – tell a secret", "help somebody – hear noise – remember a name"], "answer": "A"}, {"num": 28, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 6 – Activities, Verb Phrases & Competitions", "stem": "A school is organizing a competition. The people taking part are the ______, while the people who decide the winners are the ______.", "options": ["judges / participants", "participants / judges", "builders / inspectors", "audiences / pilots"], "answer": "B"}, {"num": 29, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 7 – Noise & Household Activities", "stem": "The baby ______ whenever she's hungry, and the dog ______ whenever somebody comes near the door.", "options": ["practices / cries", "cries / barks", "barks / argues", "argues / practices"], "answer": "B"}, {"num": 30, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 7 – Noise & Household Activities", "stem": "My neighbors often have ______ on weekends. The music is so loud that I can't sleep.", "options": ["peaceful meetings", "serious conversations", "noisy parties", "quiet evenings"], "answer": "C"}, {"num": 31, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 7 – Noise & Household Activities", "stem": "My brother needs to practice the piano. He usually ______ in the afternoon, but today he isn't practicing.", "options": ["practices", "argues", "barks", "cries"], "answer": "A"}, {"num": 32, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 7 – Noise & Household Activities", "stem": "Which sentence uses the household expressions correctly?", "options": ["We boil the food in the garden, hang out the plants, and water the laundry.", "We grill the food in the garden, wash out the laundry, and do the plants.", "We grill the food in the garden, hang out the laundry, and water the plants.", "We grill the food in the garden, hang on the laundry, and take the plants."], "answer": "C"}, {"num": 33, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 8 – Weather & Seasons", "stem": "Before traveling, I checked the ______ to find out whether it would rain tomorrow.", "options": ["atmosphere", "season", "temperature", "weather forecast"], "answer": "D"}, {"num": 34, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 8 – Weather & Seasons", "stem": "The leaves change color and fall from the trees in ______.", "options": ["spring", "autumn", "winter", "summer"], "answer": "B"}, {"num": 35, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 8 – Weather & Seasons", "stem": "It's difficult to see the road this morning because it's very ______.", "options": ["hot", "warm", "sunny", "foggy"], "answer": "D"}, {"num": 36, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 8 – Weather & Seasons", "stem": "According to the weather forecast, the temperature ______ this evening.", "options": ["is going down", "are going down", "goes downing", "going down"], "answer": "A"}, {"num": 37, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 9 – Personality Adjectives", "stem": "Someone who gives money and helps other people is ______. Someone who doesn't like giving or spending money is ______.", "options": ["patient / loyal", "brave / foolish", "generous / stingy", "selfish / supportive"], "answer": "C"}, {"num": 38, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 9 – Personality Adjectives", "stem": "A person who faces danger without being afraid is ______. The opposite is ______.", "options": ["wise / foolish", "honest / disrespectful", "cowardly / brave", "brave / cowardly"], "answer": "D"}, {"num": 39, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 9 – Personality Adjectives", "stem": "My grandfather has a lot of experience and always gives sensible advice. He is ______.", "options": ["stingy", "foolish", "selfish", "wise"], "answer": "D"}, {"num": 40, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 9 – Personality Adjectives", "stem": "Which group describes positive personality qualities?", "options": ["loyal – honest – supportive – responsible", "selfish – foolish – disrespectful – cowardly", "stingy – selfish – foolish – disrespectful", "cowardly – dishonest – selfish – stingy"], "answer": "A"}, {"num": 41, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 10 – Places, Nature & People", "stem": "A large area of dry land with very little rain is a ______.", "options": ["field", "desert", "palace", "village"], "answer": "B"}, {"num": 42, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 10 – Places, Nature & People", "stem": "Farmers grow crops in ______.", "options": ["palaces", "villages", "garages", "fields"], "answer": "D"}, {"num": 43, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 10 – Places, Nature & People", "stem": "My grandfather ______ the animals on his farm every morning.", "options": ["looks toward", "looks after", "looks for", "looks at"], "answer": "B"}, {"num": 44, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 10 – Places, Nature & People", "stem": "We left the village and started walking ______ the mountains. The royal family lived in a beautiful ______.", "options": ["past / village", "toward / palace", "into / field", "around / desert"], "answer": "B"}, {"num": 45, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "Before traveling abroad, you should check your passport and other travel ______.", "options": ["furniture", "equipment", "documents", "containers"], "answer": "C"}, {"num": 46, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "We arrived at the airport, checked our tickets and then ______.", "options": ["got the boarding pass", "walked around the country", "rented a car", "unpacked our suitcases"], "answer": "A"}, {"num": 47, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "After the plane arrived, we ______ and went to the hotel.", "options": ["got our luggage", "booked a flight", "packed our suitcases", "took off"], "answer": "A"}, {"num": 48, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "We didn't want to use public transportation, so we ______ for the weekend.", "options": ["checked our tickets", "rented a car", "lost our passport", "missed our flight"], "answer": "B"}, {"num": 49, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "I arrived at the airport late, and the plane had already left. I ______.", "options": ["missed my flight", "got my boarding pass", "checked my passport", "unpacked my suitcase"], "answer": "A"}, {"num": 50, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "I arrived at the hotel and gave the receptionist my name, but my name wasn't on their list of booked rooms. Which sentence describes the problem?", "options": ["I walked around the country.", "The plane took off late.", "I got my luggage late.", "The hotel couldn't find my reservation."], "answer": "D"}, {"num": 51, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 11 – Traveling & Travel Problems", "stem": "Which group contains only travel activities or travel problems?", "options": ["watered the plants – grilled the food – had the TV on – hung out the laundry", "drew cartoons – painted a picture – designed website logos – played an instrument", "got dressed – put on makeup – had a shave – did the laundry", "booked a flight – packed suitcases – checked passports – said goodbye to family"], "answer": "D"}, {"num": 52, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 12 – Directions & Activities", "stem": "Let's ______ at the shopping center after school. We can spend some time together.", "options": ["turn at the traffic lights", "walk toward the mountains", "hang out", "go past"], "answer": "C"}, {"num": 53, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 12 – Directions & Activities", "stem": "My brother enjoys outdoor activities. He often ______ in the countryside.", "options": ["goes cycling", "hangs out the laundry", "goes past the traffic lights", "suggests a parking space"], "answer": "A"}, {"num": 54, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 12 – Directions & Activities", "stem": "My friend knows a lot about computers. He's ______ computer technology, and he can ______ a good website for beginners.", "options": ["interested to / hear", "a judge of / argue", "a participant in / forget", "an expert on / suggest"], "answer": "D"}, {"num": 55, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 13 – Crime & Investigation", "stem": "The police are investigating a serious ______ that happened last night.", "options": ["audition", "journey", "competition", "crime"], "answer": "D"}, {"num": 56, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 13 – Crime & Investigation", "stem": "The person who was killed in the crime is called the ______. The person who killed them is the ______.", "options": ["lawyer / judge", "murderer / inspector", "victim / murderer", "inspector / victim"], "answer": "C"}, {"num": 57, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 13 – Crime & Investigation", "stem": "The inspector questioned the witness, ______ the victim's name and ______ to the police officer.", "options": ["heard / spoke", "hear / speaks", "hears / speak", "hearing / speaking"], "answer": "A"}, {"num": 58, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 13 – Crime & Investigation", "stem": "The detective ______ that the suspect was lying. Later, he ______ some important evidence.", "options": ["thought / find", "thinks / found", "thought / found", "think / find"], "answer": "C"}, {"num": 59, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 13 – Crime & Investigation", "stem": "In the story, the victim ______ after the attack. The inspector arrived and began investigating the ______.", "options": ["dies / inspector", "dead / murderer", "died / crime", "dying / victim"], "answer": "C"}, {"num": 60, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "We usually have dinner in the ______, while we relax and watch TV in the ______.", "options": ["bathroom / garage", "dining room / living room", "hall / kitchen", "study / toilet"], "answer": "B"}, {"num": 61, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "My father keeps his car in the ______. We usually enter the house through the ______.", "options": ["balcony / study", "garage / hall", "kitchen / bathroom", "living room / toilet"], "answer": "B"}, {"num": 62, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "You can enjoy the view from the ______. You walk up the ______ to reach the second floor.", "options": ["garage / hall", "mirror / floor", "balcony / stairs", "ceiling / carpet"], "answer": "C"}, {"num": 63, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "We need a new ______ because the old one doesn't keep food cold. We also need a ______ to cook our meals.", "options": ["dishwasher / wardrobe", "fridge / cooker", "mirror / carpet", "fireplace / armchair"], "answer": "B"}, {"num": 64, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "You can wash your clothes in a ______, but you use a ______ to wash plates and dishes.", "options": ["cooker / fridge", "fireplace / armchair", "wardrobe / cupboard", "washing machine / dishwasher"], "answer": "D"}, {"num": 65, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "We keep our clothes in a ______, look at ourselves in a ______, and sit comfortably in an ______.", "options": ["wardrobe / mirror / armchair", "dishwasher / washing machine / balcony", "cupboard / fireplace / fridge", "carpet / ceiling / cooker"], "answer": "A"}, {"num": 66, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 14 – House, Furniture & Haunted Houses", "stem": "People say the old house is ______. It has a bad ______ because they believe there are ______ inside.", "options": ["noisy / atmosphere / judges", "empty / weather / inspectors", "haunted / reputation / ghosts", "frightened / temperature / participants"], "answer": "C"}, {"num": 67, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 15 – Food & Containers", "stem": "My mother uses different ______ to add flavor to the food.", "options": ["biscuits", "strawberries", "spices", "crisps"], "answer": "C"}, {"num": 68, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 15 – Food & Containers", "stem": "We need some vegetables for the salad, especially ______, onions and peppers.", "options": ["chocolate", "carrots", "sausage", "jam"], "answer": "B"}, {"num": 69, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 15 – Food & Containers", "stem": "I bought some ______, chocolate and biscuits for the children.", "options": ["lettuce", "herbs", "crisps", "seafood"], "answer": "C"}, {"num": 70, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 15 – Food & Containers", "stem": "We bought a ______ of jam and a ______ of water.", "options": ["jar / bottle", "can / jar", "carton / tin", "packet / box"], "answer": "A"}, {"num": 71, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 15 – Food & Containers", "stem": "You can buy soft drinks in a ______, while biscuits often come in a ______.", "options": ["can / packet", "carton / tin", "box / jar", "jar / bottle"], "answer": "A"}, {"num": 72, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 15 – Food & Containers", "stem": "Which group contains only food items from our course vocabulary?", "options": ["boots – sneakers – backpack – hat", "pineapple – strawberries – peas – seafood", "wardrobe – cooker – fridge – carpet", "cathedral – synagogue – temple – castle"], "answer": "B"}, {"num": 73, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "My brother is 25 and I'm 19. He is ______ than me, but I'm ______ than him.", "options": ["the oldest / the youngest", "younger / older", "older / younger", "more old / more young"], "answer": "C"}, {"num": 74, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "Which sentence is correct?", "options": ["My sister is more talkative than me, but I'm more confident than her.", "I'm more taller than my sister.", "My sister is talkativer than me.", "My sister is the more talkative than me."], "answer": "A"}, {"num": 75, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "This phone costs less than the other one, and it's easier to use. It's ______ and ______.", "options": ["more expensive / less practical", "the cheapest / the most practical", "cheaper / more practical", "more cheaper / practicaler"], "answer": "C"}, {"num": 76, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "Of all the students in the class, Sarah is ______. She is also ______.", "options": ["the most responsible / the most hardworking", "more responsible / more hardworking", "the responsible / the hardworking", "responsible than / hardworking than"], "answer": "A"}, {"num": 77, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "This is ______ restaurant in town. Its food is also ______ than the food at the other restaurants.", "options": ["more popular / the most delicious", "most popular than / delicious", "the most popular / more delicious", "the popular / more delicious than"], "answer": "C"}, {"num": 78, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "You need some medicine. You can get it from ______. You can also buy it at ______.", "options": ["a town hall / a railway", "a police station / a church", "an art gallery / a castle", "a chemist's / a pharmacy"], "answer": "D"}, {"num": 79, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "You can see paintings in an ______, visit a royal building such as a ______, or walk beside a ______.", "options": ["pharmacy / theater / railway", "department store / synagogue / ceiling", "market / police station / palace", "art gallery / castle / river"], "answer": "D"}, {"num": 80, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "Islam, Christianity and Judaism are ______. Muslim, Christian and Jewish describe ______.", "options": ["buildings / countries", "people / buildings", "religions / people", "places / languages"], "answer": "C"}, {"num": 81, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 16 – Comparatives, Superlatives, Places & Religions", "stem": "Which building is correctly associated with its religious tradition?", "options": ["A church – Judaism", "A cathedral – Islam", "A temple – Christianity", "A synagogue – Judaism"], "answer": "D"}, {"num": 82, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 17 – Different Countries & Cultures", "stem": "You should drive ______, especially when the roads are wet. Some drivers drive ______ and put other people's lives in danger.", "options": ["carefully / dangerous", "carefully / really dangerously", "careful / really dangerous", "carefully / really dangerous"], "answer": "B"}, {"num": 83, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 17 – Different Countries & Cultures", "stem": "Tourists usually enjoy visiting places where people treat them ______. In some places, people treat tourists ______.", "options": ["well / bad", "well / badly", "goodly / badly", "good / bad"], "answer": "B"}, {"num": 84, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 17 – Different Countries & Cultures", "stem": "During an emergency, it's important to behave ______. People should also avoid behaving ______ in public places.", "options": ["calmly / badly", "calm / bad", "calmly / bad", "calm / badly"], "answer": "A"}, {"num": 85, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 17 – Different Countries & Cultures", "stem": "My father works ______ and waits ______ in queues. He takes life ______.", "options": ["incredibly hard / patient / quite serious", "incredibly hardly / patient / quite serious", "hard incredibly / patiently / seriously quite", "incredibly hard / patiently / quite seriously"], "answer": "D"}, {"num": 86, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 17 – Different Countries & Cultures", "stem": "Many people find it difficult to save money because they ______.", "options": ["treat tourists well", "receive high-quality education", "get around easily", "struggle to pay the bills"], "answer": "D"}, {"num": 87, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 17 – Different Countries & Cultures", "stem": "Which set of expressions is connected with healthcare, education and transportation?", "options": ["book a flight – pack suitcases – check passports – rent a car", "follow content creators – like posts – leave comments – scroll through a feed", "have health insurance – get medical treatment – receive high-quality education – have good public transportation", "water the plants – grill the food – hang out the laundry – have the TV on"], "answer": "C"}, {"num": 88, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 18 – Personal Goals, Dreams & Ambitions", "stem": "I've been saving money for months because I'd love to ______ my own house.", "options": ["own", "compare", "follow", "waste"], "answer": "A"}, {"num": 89, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 18 – Personal Goals, Dreams & Ambitions", "stem": "My phone is very old. I'm planning to ______ a newer model.", "options": ["spend time", "look after", "upgrade to", "log in to"], "answer": "C"}, {"num": 90, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 18 – Personal Goals, Dreams & Ambitions", "stem": "I don't have enough money for a new camera now, but I wish I ______ one.", "options": ["can afford", "could afford", "am afford", "afford"], "answer": "B"}, {"num": 91, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 18 – Personal Goals, Dreams & Ambitions", "stem": "I've always wanted ______ myself to something special, but I've never had the chance.", "options": ["to treat", "treated", "treat", "treating"], "answer": "A"}, {"num": 92, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 18 – Personal Goals, Dreams & Ambitions", "stem": "Which sentence expresses a personal dream or ambition?", "options": ["I can't wait to buy a new camera.", "I bought a camera yesterday.", "I hardly ever buy a camera.", "I was looking for a camera at the shop."], "answer": "A"}, {"num": 93, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "You need a username and password to ______ your account.", "options": ["log out of", "scroll through", "come across", "log in to"], "answer": "D"}, {"num": 94, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "If you want to start using a new platform, you usually need to ______ an account.", "options": ["sign up for", "keep up with", "log out of", "compare prices"], "answer": "A"}, {"num": 95, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "I enjoy watching videos made by people who create online content. I like ______.", "options": ["sharing daily life offline", "following content creators", "checking out of hotels", "getting medical treatment"], "answer": "B"}, {"num": 96, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "I saw an interesting post, so I decided to ______ and tell the writer what I thought.", "options": ["leave a comment", "log out", "take off", "sign up"], "answer": "A"}, {"num": 97, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "I use WhatsApp to ______ with my friends who live abroad. I also watch their ______.", "options": ["get distracted / notifications", "keep in touch / latest videos", "log out / documents", "compare prices / attachments"], "answer": "B"}, {"num": 98, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "I usually go on Instagram to see what my friends ______. Sometimes I go on TikTok to ______.", "options": ["are made of / read customers' reviews", "are interested / log out", "are looking for / send documents", "are up to / watch funny videos"], "answer": "D"}, {"num": 99, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "Before buying a product online, I usually ______, ______ and read customers' reviews.", "options": ["get dressed / have a shave", "look for products online / compare prices", "take off / book a flight", "water the plants / hang out the laundry"], "answer": "B"}, {"num": 100, "part": "vocab", "partTitle": "PART 1 – VOCABULARY", "session": "Session 19 – Social Media", "stem": "Which statement correctly describes social media?", "options": ["It gives everyone more free time because people spend fewer hours scrolling through their feeds.", "It mainly stops people from sharing experiences, leaving comments, or discovering new places.", "It can help us keep in touch, learn new skills, and promote a business, but it can also distract us and make us waste time scrolling.", "It only helps people promote a business, so it can't be used to learn new skills or keep in touch."], "answer": "C"}, {"num": 101, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 1 – Present Simple", "stem": "My sister ______ as a dentist. She ______ at a clinic near our house.", "options": ["works / works", "work / work", "is working / works", "working / is working"], "answer": "A"}, {"num": 102, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 1 – Present Simple", "stem": "My parents ______ in a village, but my uncle ______ in the city.", "options": ["are live / is living", "lives / live", "living / lives", "live / lives"], "answer": "D"}, {"num": 103, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 1 – Present Simple", "stem": "How often ______ your brother ______ the dog for a walk?", "options": ["do / takes", "does / takes", "does / take", "is / taking"], "answer": "C"}, {"num": 104, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 1 – Present Simple", "stem": "Sarah ______ noisy parties because she prefers quiet places.", "options": ["don't like", "doesn't like", "isn't like", "doesn't likes"], "answer": "B"}, {"num": 105, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 2 – Past Simple", "stem": "Yesterday, the inspector ______ the victim's family and ______ them some questions.", "options": ["was speak / ask", "spoke / asked", "speak / asked", "speaks / asks"], "answer": "B"}, {"num": 106, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 2 – Past Simple", "stem": "My friends ______ their suitcases, said goodbye to their family and ______ a taxi to the airport.", "options": ["packed / got", "packing / getting", "packs / gets", "pack / get"], "answer": "A"}, {"num": 107, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 2 – Past Simple", "stem": "Sarah ______ her passport, so she ______ to the airport without it.", "options": ["forgotten / goes", "forgets / go", "forgot / went", "forget / went"], "answer": "C"}, {"num": 108, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 2 – Past Simple", "stem": "______ the inspector ______ the evidence yesterday?", "options": ["Was / find", "Did / find", "Does / found", "Did / found"], "answer": "B"}, {"num": 109, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 2 – Past Simple", "stem": "The victim ______ after the attack, but the police ______ the investigation.", "options": ["dies / continue", "die / continued", "died / continues", "died / continued"], "answer": "D"}, {"num": 110, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "Sarah ______ visited Turkey twice. She really likes traveling.", "options": ["did", "has", "is", "have"], "answer": "B"}, {"num": 111, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "My parents ______ never tried seafood, but they would like to try it.", "options": ["has", "have", "was", "are"], "answer": "B"}, {"num": 112, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "My brother ______ already booked his flight. He doesn't need to book another one.", "options": ["has", "is", "have", "did"], "answer": "A"}, {"num": 113, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "We ______ checked our passports and travel documents, so we're ready to leave.", "options": ["was", "has", "have", "are"], "answer": "C"}, {"num": 114, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "______ your sister ever ______ a marathon?", "options": ["Has / run", "Did / ran", "Have / run", "Does / ran"], "answer": "A"}, {"num": 115, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "______ they ever ______ a famous person?", "options": ["Are / meet", "Did / met", "Has / met", "Have / met"], "answer": "D"}, {"num": 116, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "He ______ never ______ to Japan. He has only traveled around Europe.", "options": ["have / been", "did / be", "has / been", "is / been"], "answer": "C"}, {"num": 117, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "Where is Adam? He ______ to the airport. He isn't at home now.", "options": ["have gone", "went gone", "has gone", "has been"], "answer": "C"}, {"num": 118, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "My friends ______ just ______ the news about the competition.", "options": ["has / heard", "have / heard", "did / heard", "are / hear"], "answer": "B"}, {"num": 119, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 3 – Present Perfect", "stem": "A: ______ you ever ______ a flight?\nB: Yes, I have. I missed one last year.", "options": ["Did / miss", "Have / missed", "Are / missing", "Has / missed"], "answer": "B"}, {"num": 120, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 4 – Present Continuous", "stem": "Listen! The neighbors ______ again. They're making a lot of noise.", "options": ["argues", "is arguing", "argue", "are arguing"], "answer": "D"}, {"num": 121, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 4 – Present Continuous", "stem": "My father usually drives to work, but today he ______ a taxi.", "options": ["take", "takes", "taking", "is taking"], "answer": "D"}, {"num": 122, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 4 – Present Continuous", "stem": "Why ______ you ______ at me? Is there something wrong?", "options": ["have / looked", "are / looking", "is / looking", "do / look"], "answer": "B"}, {"num": 123, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 4 – Present Continuous", "stem": "The children ______ in the garden at the moment. They ______ the plants.", "options": ["plays / waters", "play / water", "are playing / are watering", "is playing / is watering"], "answer": "C"}, {"num": 124, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 5 – Whose & Possessive Forms", "stem": "A: ______ laptop is this?\nB: It's my brother's.", "options": ["Which", "Who's", "Who", "Whose"], "answer": "D"}, {"num": 125, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 5 – Whose & Possessive Forms", "stem": "A: Whose sneakers are those?\nB: They're ______.", "options": ["I", "me", "mine", "my"], "answer": "C"}, {"num": 126, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 5 – Whose & Possessive Forms", "stem": "This is Sarah's shoulder bag. It's ______.", "options": ["hers", "she", "her", "she's"], "answer": "A"}, {"num": 127, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 6 – Can / Can't", "stem": "My sister can speak three languages, but she ______ speak Japanese.", "options": ["don't can", "can't", "isn't can", "doesn't can"], "answer": "B"}, {"num": 128, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 6 – Can / Can't", "stem": "A: ______ you play a musical instrument?\nB: Yes, I can play the guitar.", "options": ["Do", "Are", "Can", "Have"], "answer": "C"}, {"num": 129, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 7 – Frequency Expressions & Adverbs of Frequency", "stem": "My brother ______ goes cycling. He does it almost every weekend.", "options": ["often", "never", "every year", "hardly ever"], "answer": "A"}, {"num": 130, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 7 – Frequency Expressions & Adverbs of Frequency", "stem": "Sarah is ______ late for work. She usually arrives on time.", "options": ["hardly ever", "every day", "often always", "three times a week"], "answer": "A"}, {"num": 131, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 7 – Frequency Expressions & Adverbs of Frequency", "stem": "Which sentence is correct?", "options": ["My father often go to the market.", "My father is often go to the market.", "My father often goes to the market.", "My father goes often to the market."], "answer": "C"}, {"num": 132, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 8 – Countable & Uncountable Nouns", "stem": "How ______ biscuits are there in the packet?", "options": ["many", "much", "any", "a little"], "answer": "A"}, {"num": 133, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 8 – Countable & Uncountable Nouns", "stem": "How ______ jam do we need for breakfast?", "options": ["much", "many", "several", "a few"], "answer": "A"}, {"num": 134, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 8 – Countable & Uncountable Nouns", "stem": "There aren't ______ carrots in the fridge. We need to buy some.", "options": ["much", "any of", "a little", "many"], "answer": "D"}, {"num": 135, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 8 – Countable & Uncountable Nouns", "stem": "We have ______ chocolate, but we don't have ______ biscuits.", "options": ["any / some", "some / any", "a few / a little", "many / much"], "answer": "B"}, {"num": 136, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 8 – Countable & Uncountable Nouns", "stem": "I'd like ______ coffee, please.", "options": ["a", "some", "many", "an"], "answer": "B"}, {"num": 137, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 8 – Countable & Uncountable Nouns", "stem": "Which sentence is grammatically correct?", "options": ["How much biscuits are there?", "There is many carrots in the fridge.", "There are some peas in the box.", "How many jam do you want?"], "answer": "C"}, {"num": 138, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 9 – Comparative Adjectives", "stem": "My older brother is ______ than me.", "options": ["the tallest", "tallest", "taller", "tall"], "answer": "C"}, {"num": 139, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 9 – Comparative Adjectives", "stem": "This phone is ______ than my old one because it costs less.", "options": ["cheaper", "cheapest", "the cheapest", "more cheap"], "answer": "A"}, {"num": 140, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 9 – Comparative Adjectives", "stem": "My sister is ______ than me. She always talks to new people.", "options": ["more confident", "the confident", "most confident", "confidentest"], "answer": "A"}, {"num": 141, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 9 – Comparative Adjectives", "stem": "Traveling by train is usually ______ than traveling by bus on this route.", "options": ["good", "best", "the best", "better"], "answer": "D"}, {"num": 142, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 10 – Superlative Adjectives", "stem": "Sarah is ______ student in the class.", "options": ["the most hardworking", "hardworking than", "more hardworking", "most hardworking than"], "answer": "A"}, {"num": 143, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 10 – Superlative Adjectives", "stem": "This is ______ restaurant in the city.", "options": ["gooder", "better", "more good", "the best"], "answer": "D"}, {"num": 144, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 10 – Superlative Adjectives", "stem": "Of the three bags, the green backpack is ______.", "options": ["more heavy", "the heavier than", "heavier", "the heaviest"], "answer": "D"}, {"num": 145, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 11 – Be Going To", "stem": "I ______ play football after school. I've already made a plan with my friends.", "options": ["am going to", "are going to", "going to", "is going to"], "answer": "A"}, {"num": 146, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 11 – Be Going To", "stem": "Look at those dark clouds! It ______ rain.", "options": ["am going to", "is going to", "are going to", "going to"], "answer": "B"}, {"num": 147, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 11 – Be Going To", "stem": "They ______ travel abroad next summer. They've already booked their flights.", "options": ["are going to", "is going to", "am going to", "going"], "answer": "A"}, {"num": 148, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 11 – Be Going To", "stem": "A: ______ you going to buy a new phone?\nB: Yes, I'm saving up for one.", "options": ["Am", "Is", "Are", "Do"], "answer": "C"}, {"num": 149, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 11 – Be Going To", "stem": "She ______ buy a new camera because she hasn't saved enough money yet.", "options": ["doesn't going to", "not going to", "aren't going to", "isn't going to"], "answer": "D"}, {"num": 150, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 12 – There Is / There Are", "stem": "______ a balcony in the new house.", "options": ["There be", "There are", "There is", "There have"], "answer": "C"}, {"num": 151, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 12 – There Is / There Are", "stem": "______ two armchairs and a carpet in the living room.", "options": ["There is", "There are", "There was", "There has"], "answer": "B"}, {"num": 152, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 12 – There Is / There Are", "stem": "A: Is there a garage in the house?\nB: No, ______.", "options": ["there doesn't", "there wasn't", "there aren't", "there isn't"], "answer": "D"}, {"num": 153, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 13 – There Was / There Were", "stem": "______ a fireplace in the old house, but there isn't one in the new house.", "options": ["There were", "There have", "There are", "There was"], "answer": "D"}, {"num": 154, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 13 – There Was / There Were", "stem": "______ three ghosts in the story about the haunted house.", "options": ["There has", "There were", "There is", "There was"], "answer": "B"}, {"num": 155, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 13 – There Was / There Were", "stem": "A: Were there any people in the village?\nB: No, ______.", "options": ["there weren't", "there don't", "there isn't", "there wasn't"], "answer": "A"}, {"num": 156, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 14 – Would Like To / Would You Like", "stem": "I ______ buy a new camera because I've always wanted one.", "options": ["would like", "am like to", "like to would", "would like to"], "answer": "D"}, {"num": 157, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 14 – Would Like To / Would You Like", "stem": "My brother ______ own his own house one day.", "options": ["would likes to", "would liking", "would like to", "would like"], "answer": "C"}, {"num": 158, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 14 – Would Like To / Would You Like", "stem": "______ travel abroad next summer?", "options": ["Do you like to", "Would you like", "Would you like to", "Are you like to"], "answer": "C"}, {"num": 159, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 14 – Would Like To / Would You Like", "stem": "______ some coffee?", "options": ["Do you like", "Would you like to", "Are you liking", "Would you like"], "answer": "D"}, {"num": 160, "part": "grammar", "partTitle": "PART 2 – GRAMMAR", "session": "Grammar 14 – Would Like To / Would You Like", "stem": "A: Would you like to join the competition?\nB: ______.", "options": ["Yes, I would love.", "Yes, I'd love to.", "Yes, I like to would.", "Yes, I'd love."], "answer": "B"}];
+    const QUESTIONS_STORAGE_KEY = 'sia_a1_a2_questions_v1';
+    function loadExamQuestions() {
+      try {
+        const raw = localStorage.getItem(QUESTIONS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_EXAM_QUESTIONS));
+    }
+    let EXAM_QUESTIONS = loadExamQuestions();
+    const EXAM_DURATION_SECONDS = 120 * 60;
+    const MARKS_PER_QUESTION = 0.5;
+    function formatMarks(val) {
+      const n = Math.round(Number(val || 0) * 10) / 10;
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+    // === TEACHER & CLOUD CONFIG (edit before uploading to GitHub Pages) ===
+    const DEFAULT_CLOUD_URL = '';                // Paste your Google Apps Script /exec URL here
+    const SUBMISSIONS_KEY = 'sia_a1_a2_submissions_v1';
+    const CLOUD_URL_KEY = 'sia_a1_a2_cloud_url_v1';
+    // ======================================================================
+    const STORAGE_KEY = 'sia_a1_a2_exam_state_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const DISPLAY_SESSION_MAP = {
+      'Session 16 – Comparatives, Superlatives, Places & Religions': 'Session 16 – Descriptions, Places & Religions',
+      'Grammar 1 – Present Simple': 'Section 1 – Choose the correct answer',
+      'Grammar 2 – Past Simple': 'Section 2 – Choose the correct answer',
+      'Grammar 3 – Present Perfect': 'Section 3 – Choose the correct answer',
+      'Grammar 4 – Present Continuous': 'Section 4 – Choose the correct answer',
+      'Grammar 5 – Whose & Possessive Forms': 'Section 5 – Choose the correct answer',
+      "Grammar 6 – Can / Can't": 'Section 6 – Choose the correct answer',
+      'Grammar 7 – Frequency Expressions & Adverbs of Frequency': 'Section 7 – Choose the correct answer',
+      'Grammar 8 – Countable & Uncountable Nouns': 'Section 8 – Choose the correct answer',
+      'Grammar 9 – Comparative Adjectives': 'Section 9 – Choose the correct answer',
+      'Grammar 10 – Superlative Adjectives': 'Section 10 – Choose the correct answer',
+      'Grammar 11 – Be Going To': 'Section 11 – Choose the correct answer',
+      'Grammar 12 – There Is / There Are': 'Section 12 – Choose the correct answer',
+      'Grammar 13 – There Was / There Were': 'Section 13 – Choose the correct answer',
+      'Grammar 14 – Would Like To / Would You Like': 'Section 14 – Choose the correct answer'
+    };
+    function getExamSessionLabel(session, part) {
+      if (part === 'grammar') return 'Choose the best answer (A, B, C, or D)';
+      return DISPLAY_SESSION_MAP[session] || session;
+    }
+
+    const state = {
+      student: { name: '', phone: '', group: '' },
+      answers: {},
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      elapsedSeconds: 0,
+      startedAt: null,
+      submitted: false,
+      timerId: null,
+      reviewFilter: 'all',
+      lastReportText: ''
+    };
+
+    // Safe localStorage helpers
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          student: state.student,
+          answers: state.answers,
+          remainingSeconds: state.remainingSeconds,
+          elapsedSeconds: state.elapsedSeconds,
+          submitted: state.submitted
+        }));
+        const el = document.getElementById('saveStatusText');
+        if (el) el.textContent = 'Auto-Saved';
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function switchView(viewId) {
+      ['viewStudentStart', 'viewStudentExam', 'viewStudentResult', 'viewTeacherLogin', 'viewAdminDashboard'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      document.getElementById('examStickyBar').classList.toggle('hidden', viewId !== 'viewStudentExam');
+      document.getElementById('btnHeaderJumpResult').classList.toggle('hidden', !(state.submitted && viewId !== 'viewStudentResult'));
+      const tLbl = document.getElementById('btnTeacherPortalLabel');
+      if (tLbl) tLbl.textContent = (viewId === 'viewAdminDashboard' || viewId === 'viewTeacherLogin') ? 'Student View' : 'Teacher Dashboard';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function slugify(str) {
+      return 'sec-' + str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('examQuestionsContainer');
+      const select = document.getElementById('sessionJumpSelect');
+      select.innerHTML = '<option value="">Choose a session / grammar topic...</option>';
+
+      const parts = [
+        { key: 'vocab', id: 'part-vocab', title: 'PART ONE – VOCABULARY', badge: `${EXAM_QUESTIONS.filter(q => q.part === 'vocab').length} Qs | ${formatMarks(EXAM_QUESTIONS.filter(q => q.part === 'vocab').length * MARKS_PER_QUESTION)} Marks`, qs: EXAM_QUESTIONS.filter(q => q.part === 'vocab') },
+        { key: 'grammar', id: 'part-grammar', title: 'PART TWO – GRAMMAR', badge: `${EXAM_QUESTIONS.filter(q => q.part === 'grammar').length} Qs | ${formatMarks(EXAM_QUESTIONS.filter(q => q.part === 'grammar').length * MARKS_PER_QUESTION)} Marks`, qs: EXAM_QUESTIONS.filter(q => q.part === 'grammar') }
+      ];
+
+      let html = '';
+      for (const part of parts) {
+        html += `<div id="${part.id}" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden scroll-mt-36">`;
+        html += `
+          <div class="bg-siaBlue text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-extrabold text-sm sm:text-lg tracking-wide">${escapeHtml(part.title)}</h2>
+            <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">${part.badge}</span>
+          </div>
+          <div class="divide-y divide-slate-100">
+        `;
+
+        let lastSession = '';
+        for (const q of part.qs) {
+          const displayLabel = getExamSessionLabel(q.session, part.key);
+          if (displayLabel !== lastSession) {
+            lastSession = displayLabel;
+            const secId = part.key === 'grammar' ? 'sec-grammar-all' : slugify(q.session);
+            const opt = document.createElement('option');
+            opt.value = secId;
+            opt.textContent = part.key === 'grammar' ? 'Part 2 – Grammar (Q101–160)' : displayLabel;
+            select.appendChild(opt);
+            html += `
+              <div id="${secId}" class="bg-slate-50 border-b border-slate-200/80 px-5 sm:px-6 py-2.5 flex items-center gap-2 scroll-mt-40">
+                <span class="w-1.5 h-5 rounded-full bg-siaRed shrink-0"></span>
+                <h3 class="text-xs sm:text-sm font-extrabold text-siaBlue uppercase tracking-wide">${escapeHtml(displayLabel)}</h3>
+              </div>
+            `;
+          }
+
+          const selectedLetter = state.answers[q.num] || '';
+          const stemHtml = escapeHtml(q.stem).replace(/\n/g, '<br>');
+
+          html += `
+            <div id="qcard-${q.num}" class="p-5 sm:p-6 scroll-mt-40">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <span class="w-8 h-8 rounded-xl bg-siaBlue-light text-siaBlue font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${q.num}</span>
+                  <p class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${stemHtml}</p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap">0.5 Mark</span>
+              </div>
+              ${q.image ? `<div class="mt-3 sm:pl-11"><img src="${escapeHtml(q.image)}" alt="Question ${q.num} image" class="max-h-72 max-w-full rounded-2xl border border-slate-200 shadow-sm object-contain bg-white"></div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5 sm:pl-11">
+          `;
+
+          q.options.forEach((optText, idx) => {
+            const letter = LETTERS[idx];
+            const isSel = selectedLetter === letter;
+            html += `
+              <label class="option-card ${isSel ? 'selected' : ''} flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 cursor-pointer select-none" data-qnum="${q.num}" data-letter="${letter}">
+                <input type="radio" name="q_${q.num}" value="${letter}" class="sr-only" ${isSel ? 'checked' : ''}>
+                <span class="opt-letter w-7 h-7 rounded-lg bg-slate-100 text-siaBlue font-extrabold text-xs flex items-center justify-center shrink-0 transition">${letter}</span>
+                <span class="text-sm font-semibold text-slate-800 leading-snug">${escapeHtml(optText)}</span>
+              </label>
+            `;
+          });
+
+          html += `</div></div>`;
+        }
+
+        html += `</div></div>`;
+      }
+
+      container.innerHTML = html;
+
+      // Delegate option clicks
+      container.addEventListener('change', (e) => {
+        const input = e.target;
+        if (input && input.type === 'radio' && input.name.startsWith('q_')) {
+          const qnum = parseInt(input.name.slice(2), 10);
+          const letter = input.value;
+          state.answers[qnum] = letter;
+          const card = document.getElementById('qcard-' + qnum);
+          if (card) {
+            card.querySelectorAll('.option-card').forEach(lbl => {
+              lbl.classList.toggle('selected', lbl.dataset.letter === letter);
+            });
+          }
+          updateProgress();
+          saveState();
+        }
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = Object.keys(state.answers).length;
+      const tot = EXAM_QUESTIONS.length || 1;
+      const pct = (count / tot) * 100;
+      const t1 = document.getElementById('totalQSticky'); if (t1) t1.textContent = tot;
+      const t2 = document.getElementById('totalQBottom'); if (t2) t2.textContent = tot;
+      document.getElementById('answeredCount').textContent = count;
+      document.getElementById('bottomAnsweredCount').textContent = count;
+      document.getElementById('progressBarFill').style.width = pct.toFixed(1) + '%';
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      const display = document.getElementById('timerDisplay');
+      const wrap = document.getElementById('timerContainer');
+      const tick = () => {
+        display.textContent = formatMMSS(state.remainingSeconds);
+        if (state.remainingSeconds <= 300) {
+          wrap.classList.remove('bg-slate-100', 'text-siaBlue', 'border-slate-200');
+          wrap.classList.add('bg-siaRed-light', 'text-siaRed', 'border-siaRed/30');
+        } else {
+          wrap.classList.add('bg-slate-100', 'text-siaBlue', 'border-slate-200');
+          wrap.classList.remove('bg-siaRed-light', 'text-siaRed', 'border-siaRed/30');
+        }
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          showToast('Time is up! Submitting automatically.');
+          finalizeSubmission();
+          return;
+        }
+        state.remainingSeconds -= 1;
+        state.elapsedSeconds += 1;
+        if (state.elapsedSeconds % 10 === 0) saveState();
+      };
+      tick();
+      state.timerId = setInterval(tick, 1000);
+    }
+
+    function openSubmitModal() {
+      const answered = Object.keys(state.answers).length;
+      const unanswered = EXAM_QUESTIONS.length - answered;
+      const modal = document.getElementById('confirmModal');
+      const title = document.getElementById('modalTitle');
+      const msg = document.getElementById('modalMessage');
+      const iconWrap = document.getElementById('modalIconWrap');
+
+      if (unanswered > 0) {
+        iconWrap.className = 'w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0';
+        iconWrap.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-xl"></i>';
+        title.textContent = `You have ${unanswered} unanswered question${unanswered > 1 ? 's' : ''}`;
+        msg.textContent = `You answered ${answered} out of ${EXAM_QUESTIONS.length} questions. Unanswered questions will be marked incorrect (0 points). Do you want to submit now?`;
+      } else {
+        iconWrap.className = 'w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0';
+        iconWrap.innerHTML = '<i class="fa-solid fa-circle-check text-xl"></i>';
+        title.textContent = 'Ready to submit your exam?';
+        msg.textContent = 'All 160 questions are answered! Submit now to view your instant auto-corrected score and model answers.';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function computeResults() {
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const byPart = {
+        vocab: { title: 'Part 1 – Vocabulary', correct: 0, total: 0 },
+        grammar: { title: 'Part 2 – Grammar', correct: 0, total: 0 }
+      };
+      const bySession = {};
+      const sessionOrder = [];
+
+      const details = EXAM_QUESTIONS.map(q => {
+        const userAns = state.answers[q.num] || null;
+        const isCorrect = userAns === q.answer;
+        let status = 'unanswered';
+        if (userAns === null) {
+          unanswered++;
+        } else if (isCorrect) {
+          correct++;
+          status = 'correct';
+        } else {
+          wrong++;
+          status = 'wrong';
+        }
+
+        byPart[q.part].total++;
+        if (isCorrect) byPart[q.part].correct++;
+
+        if (!bySession[q.session]) {
+          bySession[q.session] = { name: q.session, part: q.part, correct: 0, total: 0 };
+          sessionOrder.push(q.session);
+        }
+        bySession[q.session].total++;
+        if (isCorrect) bySession[q.session].correct++;
+
+        return { q, userAns, status };
+      });
+
+      return {
+        correct,
+        wrong,
+        unanswered,
+        total: EXAM_QUESTIONS.length,
+        pct: EXAM_QUESTIONS.length ? Math.round((correct / EXAM_QUESTIONS.length) * 100) : 0,
+        byPart,
+        bySession,
+        sessionOrder,
+        details
+      };
+    }
+
+    function renderResults() {
+      const res = computeResults();
+      const passed = res.pct >= 60;
+      const badge = document.getElementById('resultStatusBadge');
+      if (res.pct >= 85) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-sm';
+        badge.innerHTML = '<i class="fa-solid fa-star"></i> EXCELLENT – READY FOR A2';
+      } else if (passed) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-sm';
+        badge.innerHTML = '<i class="fa-solid fa-check-circle"></i> PASSED – A1 → A2';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-siaRed text-white text-xs font-extrabold uppercase tracking-wider shadow-sm';
+        badge.innerHTML = '<i class="fa-solid fa-rotate-right"></i> NEEDS REVIEW';
+      }
+
+      document.getElementById('resStudentName').textContent = state.student.name || 'Student';
+      const metaParts = ['SAY IT AMERICAN – Elementary A1 → A2 Final Assessment'];
+      if (state.student.group) metaParts.push('Group: ' + state.student.group);
+      document.getElementById('resStudentMeta').textContent = metaParts.join(' · ');
+
+      document.getElementById('resTotalScore').textContent = `${formatMarks(res.correct * MARKS_PER_QUESTION)} / ${formatMarks(res.total * MARKS_PER_QUESTION)}`;
+      document.getElementById('resPercentage').textContent = `${res.pct}%`;
+      document.getElementById('resTimeTaken').textContent = formatMMSS(state.elapsedSeconds);
+      document.getElementById('resCorrectWrong').textContent = `${res.correct} ✓ / ${res.wrong + res.unanswered} ✗`;
+
+      // Part Summary Cards
+      document.getElementById('resPartSummary').innerHTML = ['vocab', 'grammar'].map(k => {
+        const p = res.byPart[k];
+        const ppct = Math.round((p.correct / p.total) * 100);
+        const barColor = ppct >= 80 ? 'bg-emerald-500' : ppct >= 60 ? 'bg-siaBlue' : 'bg-siaRed';
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-slate-900 text-sm">${escapeHtml(p.title)}</span>
+              <span class="font-black text-siaBlue text-sm">${formatMarks(p.correct * MARKS_PER_QUESTION)} / ${formatMarks(p.total * MARKS_PER_QUESTION)} (${ppct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${ppct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Topic Breakdown Cards
+      document.getElementById('resTopicBreakdown').innerHTML = res.sessionOrder.map(name => {
+        const s = res.bySession[name];
+        const spct = Math.round((s.correct / s.total) * 100);
+        const badgeCls = spct >= 80
+          ? 'bg-emerald-100 text-emerald-700'
+          : spct >= 60
+            ? 'bg-blue-100 text-siaBlue'
+            : 'bg-siaRed-light text-siaRed';
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+            <span class="text-xs font-bold text-slate-700 truncate">${escapeHtml(s.name)}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${badgeCls}">${s.correct}/${s.total} · ${spct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      // Update Filter Counts
+      document.querySelector('[data-filter="all"]').textContent = `All (${res.total})`;
+      document.querySelector('[data-filter="wrong"]').textContent = `Wrong (${res.wrong})`;
+      document.querySelector('[data-filter="correct"]').textContent = `Correct (${res.correct})`;
+      document.querySelector('[data-filter="unanswered"]').textContent = `Unanswered (${res.unanswered})`;
+
+      // Build formatted report for WhatsApp & Copy
+      state.lastReportText = [
+        '🇺🇸 *SAY IT AMERICAN – Final English Assessment (A1 → A2)*',
+        `👤 Name: ${state.student.name}`,
+        state.student.phone ? `📱 Phone: ${state.student.phone}` : null,
+        state.student.group ? `👥 Group: ${state.student.group}` : null,
+        '——————————————',
+        `🎯 Total Score: *${formatMarks(res.correct * MARKS_PER_QUESTION)} / ${formatMarks(res.total * MARKS_PER_QUESTION)} (${res.pct}%)*`,
+        `📘 Vocabulary: ${formatMarks(res.byPart.vocab.correct * MARKS_PER_QUESTION)} / ${formatMarks(res.byPart.vocab.total * MARKS_PER_QUESTION)}`,
+        `📗 Grammar: ${formatMarks(res.byPart.grammar.correct * MARKS_PER_QUESTION)} / ${formatMarks(res.byPart.grammar.total * MARKS_PER_QUESTION)}`,
+        `⏱ Time Taken: ${formatMMSS(state.elapsedSeconds)}`,
+        `✅ Correct: ${res.correct} | ❌ Wrong: ${res.wrong} | ⚪ Unanswered: ${res.unanswered}`
+      ].filter(Boolean).join('\n');
+
+      renderDetailedReview(res.details);
+    }
+
+    function renderDetailedReview(details) {
+      const filtered = details.filter(item => {
+        if (state.reviewFilter === 'all') return true;
+        return item.status === state.reviewFilter;
+      });
+      const wrap = document.getElementById('resDetailedReview');
+      if (filtered.length === 0) {
+        wrap.innerHTML = `<div class="text-center py-8 text-sm font-semibold text-slate-400">No questions match this filter.</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(item => {
+        const q = item.q;
+        const correctIdx = LETTERS.indexOf(q.answer);
+        const correctText = q.options[correctIdx];
+        const userIdx = item.userAns ? LETTERS.indexOf(item.userAns) : -1;
+        const userText = userIdx >= 0 ? `${item.userAns}. ${q.options[userIdx]}` : 'No answer selected';
+
+        let borderCls = 'border-emerald-200 bg-emerald-50/40';
+        let chip = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700 shrink-0"><i class="fa-solid fa-check mr-1"></i>Correct</span>`;
+        if (item.status === 'wrong') {
+          borderCls = 'border-siaRed/30 bg-siaRed-light/40';
+          chip = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-siaRed-light text-siaRed shrink-0"><i class="fa-solid fa-xmark mr-1"></i>Wrong</span>`;
+        } else if (item.status === 'unanswered') {
+          borderCls = 'border-amber-200 bg-amber-50/40';
+          chip = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 shrink-0">Unanswered</span>`;
+        }
+
+        return `
+          <div class="rounded-2xl border ${borderCls} p-4 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-siaBlue font-black text-xs flex items-center justify-center shrink-0">${q.num}</span>
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">${escapeHtml(q.session)}</p>
+                  <p class="text-sm font-bold text-slate-900 leading-snug mt-0.5">${escapeHtml(q.stem).replace(/\n/g, '<br>')}</p>
+                </div>
+              </div>
+              ${chip}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:pl-9">
+              <div class="rounded-xl bg-white border border-slate-200 px-3 py-2">
+                <span class="text-slate-400 font-bold uppercase text-[10px] block">Your Answer</span>
+                <span class="font-bold ${item.status === 'correct' ? 'text-emerald-700' : item.status === 'wrong' ? 'text-siaRed' : 'text-amber-700'}">${escapeHtml(userText)}</span>
+              </div>
+              <div class="rounded-xl bg-white border border-emerald-200 px-3 py-2">
+                <span class="text-emerald-600 font-bold uppercase text-[10px] block">Model Answer</span>
+                <span class="font-bold text-emerald-800">${q.answer}. ${escapeHtml(correctText)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getCloudUrl() {
+      if (DEFAULT_CLOUD_URL && DEFAULT_CLOUD_URL.trim()) return DEFAULT_CLOUD_URL.trim();
+      try { return (localStorage.getItem(CLOUD_URL_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function loadLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(SUBMISSIONS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveLocalSubmissions(list) {
+      try { localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function buildSubmissionRecord(res) {
+      const status = res.pct >= 85 ? 'Excellent' : res.pct >= 60 ? 'Passed' : 'Needs Review';
+      const topics = {};
+      res.sessionOrder.forEach(name => {
+        topics[name] = { correct: res.bySession[name].correct, total: res.bySession[name].total };
+      });
+      return {
+        id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        submittedAt: new Date().toISOString(),
+        name: state.student.name,
+        phone: state.student.phone,
+        group: state.student.group || '',
+        score: Math.round(res.correct * MARKS_PER_QUESTION * 10) / 10,
+        total: Math.round(res.total * MARKS_PER_QUESTION * 10) / 10,
+        pct: res.pct,
+        vocabScore: Math.round(res.byPart.vocab.correct * MARKS_PER_QUESTION * 10) / 10,
+        grammarScore: Math.round(res.byPart.grammar.correct * MARKS_PER_QUESTION * 10) / 10,
+        correct: res.correct,
+        wrong: res.wrong,
+        unanswered: res.unanswered,
+        elapsedSeconds: state.elapsedSeconds,
+        status,
+        topics,
+        answers: Object.assign({}, state.answers)
+      };
+    }
+
+    async function pushSubmissionToFirebase(record) {
+      if (!firebaseReady || !firebaseAuth || !firebaseDb) throw new Error('Firebase did not initialize. Check your internet connection and Firebase configuration.');
+      let user = firebaseAuth.currentUser;
+      if (user && !user.isAnonymous) {
+        await firebaseAuth.signOut();
+        user = null;
+      }
+      if (!user) {
+        const credential = await firebaseAuth.signInAnonymously();
+        user = credential.user;
+      }
+      if (!user || !user.isAnonymous) throw new Error('Student anonymous sign-in failed.');
+      await firebaseDb.collection(FIRESTORE_COLLECTION).add({
+        ...record,
+        examName: 'SAY IT AMERICAN – Elementary A1 → A2 Final Assessment'
+      });
+      return true;
+    }
+
+    async function pushSubmissionToCloud(record) {
+      const url = getCloudUrl();
+      if (!url) return false;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function finalizeSubmission() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      state.submitted = true;
+      saveState();
+      const res = computeResults();
+      const record = buildSubmissionRecord(res);
+      const list = loadLocalSubmissions();
+      list.unshift(record);
+      saveLocalSubmissions(list);
+      pushSubmissionToFirebase(record).then(() => {
+        showToast('Your result has been securely saved online.');
+      }).catch(err => {
+        console.error('Firebase submission failed:', err);
+        showToast('Could not save online. Your result is still saved on this device. Please contact your teacher.');
+      });
+      renderResults();
+      switchView('viewStudentResult');
+    }
+
+    // Wire up all events on load
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        firebaseAuth = firebase.auth();
+        firebaseDb = firebase.firestore();
+        firebaseReady = true;
+      } catch (firebaseInitError) {
+        console.error('Firebase initialization failed:', firebaseInitError);
+        firebaseReady = false;
+      }
+      // Enforce ONE attempt per student: if already submitted on this device, lock directly to their Result screen!
+      const saved = loadSavedState();
+      if (saved && saved.student && saved.student.name) {
+        if (saved.submitted) {
+          state.student = saved.student;
+          state.answers = saved.answers || {};
+          state.remainingSeconds = 0;
+          state.elapsedSeconds = typeof saved.elapsedSeconds === 'number' ? saved.elapsedSeconds : 0;
+          state.submitted = true;
+          document.getElementById('barStudentName').textContent = state.student.name;
+          renderResults();
+          switchView('viewStudentResult');
+        }
+      }
+
+      // Start form
+      document.getElementById('startForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inputName').value.trim();
+        const phone = document.getElementById('inputPhone').value.trim();
+        const group = document.getElementById('inputGroup').value.trim();
+        const err = document.getElementById('formError');
+        if (!name || !phone) {
+          err.classList.remove('hidden');
+          document.getElementById('formErrorText').textContent = 'Please enter both your full name and phone number.';
+          return;
+        }
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+        const priorLocal = loadLocalSubmissions().some(r => String(r.phone || '').replace(/[^0-9]/g, '') === cleanPhone && cleanPhone.length >= 6);
+        if (state.submitted || priorLocal) {
+          err.classList.remove('hidden');
+          document.getElementById('formErrorText').textContent = 'This exam allows ONE attempt only. A submission for this phone number has already been recorded.';
+          return;
+        }
+        err.classList.add('hidden');
+        state.student = { name, phone, group };
+        state.answers = {};
+        state.remainingSeconds = EXAM_DURATION_SECONDS;
+        state.elapsedSeconds = 0;
+        state.submitted = false;
+        state.reviewFilter = 'all';
+        document.getElementById('barStudentName').textContent = name;
+        saveState();
+        renderExamQuestions();
+        switchView('viewStudentExam');
+        startTimer();
+      });
+
+      // Quick jump part buttons
+      document.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Topic select dropdown
+      document.getElementById('sessionJumpSelect').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const target = document.getElementById(e.target.value);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Next unanswered
+      document.getElementById('btnJumpUnanswered').addEventListener('click', () => {
+        const next = EXAM_QUESTIONS.find(q => !state.answers[q.num]);
+        if (!next) {
+          showToast('All 160 questions are answered!');
+          return;
+        }
+        const el = document.getElementById('qcard-' + next.num);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-amber-400', 'ring-inset');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400', 'ring-inset'), 1400);
+        }
+      });
+
+      // Submit triggers
+      document.getElementById('btnTopSubmit').addEventListener('click', openSubmitModal);
+      document.getElementById('btnBottomSubmit').addEventListener('click', openSubmitModal);
+      document.getElementById('modalBtnReview').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+      });
+      document.getElementById('modalBtnConfirm').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+        finalizeSubmission();
+      });
+
+      // Header shortcut to results
+      document.getElementById('btnHeaderJumpResult').addEventListener('click', () => {
+        switchView('viewStudentResult');
+      });
+
+      // Filter pills on detailed review
+      document.getElementById('reviewFilterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        state.reviewFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.className = p === btn
+            ? 'filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-siaBlue text-white transition'
+            : 'filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        });
+        renderDetailedReview(computeResults().details);
+      });
+
+      // WhatsApp Share
+      document.getElementById('btnWhatsAppShare').addEventListener('click', () => {
+        const url = 'https://wa.me/?text=' + encodeURIComponent(state.lastReportText);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Copy Report with fallback
+      document.getElementById('btnCopyReport').addEventListener('click', () => {
+        const done = () => {
+          const lbl = document.getElementById('copyReportLabel');
+          lbl.textContent = 'Copied!';
+          showToast('Report copied to clipboard!');
+          setTimeout(() => lbl.textContent = 'Copy Formatted Report', 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(state.lastReportText).then(done).catch(() => fallbackCopy(done));
+        } else {
+          fallbackCopy(done);
+        }
+      });
+
+      function fallbackCopy(cb) {
+        const ta = document.createElement('textarea');
+        ta.value = state.lastReportText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      // Print
+      document.getElementById('btnPrintResult').addEventListener('click', () => window.print());
+
+      // Single-attempt mode enabled (no student retake).
+
+      // === TEACHER DASHBOARD LOGIC ===
+      let teacherAuthed = false;
+      let dashboardRecords = [];
+      let currentDashTab = 'results';
+
+      function updateCloudBanner() {
+        const banner = document.getElementById('cloudStatusBanner');
+        const icon = document.getElementById('cloudStatusIcon');
+        const txt = document.getElementById('cloudStatusText');
+        const btn = document.getElementById('btnOpenCloudTab');
+        banner.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-emerald-900';
+        icon.className = 'fa-solid fa-cloud-check text-emerald-600 text-base';
+        txt.innerHTML = '<strong>Firebase Database:</strong> Student results are saved to your Firestore project.';
+        btn.textContent = 'Database Status';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shrink-0';
+        const status = document.getElementById('firebaseConnectionStatus');
+        if (status) status.textContent = firebaseReady ? 'Firebase SDK initialized. Sign in as the teacher to load results.' : 'Firebase is not initialized. Check the configuration and internet connection.';
+      }
+
+      async function refreshDashboardData() {
+        updateCloudBanner();
+        if (!firebaseReady || !firebaseAuth || !firebaseAuth.currentUser || firebaseAuth.currentUser.isAnonymous) {
+          dashboardRecords = loadLocalSubmissions();
+          renderDashboard();
+          showToast('Please sign in with the teacher account to load online results.');
+          return;
+        }
+        try {
+          const snapshot = await firebaseDb.collection(FIRESTORE_COLLECTION).orderBy('submittedAt', 'desc').get();
+          dashboardRecords = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+          renderDashboard();
+          const status = document.getElementById('firebaseConnectionStatus');
+          if (status) status.textContent = `Connected. ${dashboardRecords.length} submission(s) loaded from Firestore.`;
+          showToast(`Loaded ${dashboardRecords.length} online submission(s).`);
+        } catch (e) {
+          console.error('Could not load Firestore results:', e);
+          dashboardRecords = loadLocalSubmissions();
+          renderDashboard();
+          showToast('Could not load Firestore results. Check Firestore Rules and teacher sign-in.');
+        }
+      }
+
+      function setDashTab(tab) {
+        currentDashTab = tab;
+        document.getElementById('dashTabResults').classList.toggle('hidden', tab !== 'results');
+        document.getElementById('dashTabAnalytics').classList.toggle('hidden', tab !== 'analytics');
+        document.getElementById('dashTabEditor').classList.toggle('hidden', tab !== 'editor');
+        document.getElementById('dashTabCloud').classList.toggle('hidden', tab !== 'cloud');
+        document.querySelectorAll('.dash-tab').forEach(b => {
+          const active = b.dataset.dashTab === tab;
+          b.className = active
+            ? 'dash-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-siaBlue text-white transition flex items-center gap-2'
+            : 'dash-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2';
+        });
+        const kpiGrid = document.getElementById('dashKpiRow');
+        if (kpiGrid) kpiGrid.classList.toggle('hidden', tab === 'editor' || tab === 'cloud');
+        if (tab === 'analytics') renderTopicAnalytics();
+        if (tab === 'editor') renderQuestionEditor();
+      }
+
+      function renderDashboard() {
+        const total = dashboardRecords.length;
+        const avgPct = total ? Math.round(dashboardRecords.reduce((s, r) => s + Number(r.pct || 0), 0) / total) : 0;
+        const passCount = dashboardRecords.filter(r => Number(r.pct || 0) >= 60).length;
+        const passRate = total ? Math.round((passCount / total) * 100) : 0;
+        const highest = total ? Math.max(...dashboardRecords.map(r => Number(r.score || 0))) : 0;
+        const avgSec = total ? Math.round(dashboardRecords.reduce((s, r) => s + Number(r.elapsedSeconds || 0), 0) / total) : 0;
+
+        document.getElementById('kpiTotal').textContent = total;
+        document.getElementById('kpiAvg').textContent = avgPct + '%';
+        document.getElementById('kpiPassRate').textContent = passRate + '%';
+        document.getElementById('kpiHighest').textContent = formatMarks(highest) + ' / ' + formatMarks(EXAM_QUESTIONS.length * MARKS_PER_QUESTION);
+        document.getElementById('kpiAvgTime').textContent = formatMMSS(avgSec);
+
+        // Filter & sort table
+        const q = (document.getElementById('dashSearchInput').value || '').trim().toLowerCase();
+        const st = document.getElementById('dashStatusFilter').value;
+        const sort = document.getElementById('dashSortSelect').value;
+
+        let filtered = dashboardRecords.filter(r => {
+          const hay = `${r.name || ''} ${r.phone || ''} ${r.group || ''}`.toLowerCase();
+          if (q && !hay.includes(q)) return false;
+          const pct = Number(r.pct || 0);
+          if (st === 'excellent' && pct < 85) return false;
+          if (st === 'passed' && (pct < 60 || pct >= 85)) return false;
+          if (st === 'review' && pct >= 60) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sort === 'highest') return Number(b.score || 0) - Number(a.score || 0);
+          if (sort === 'lowest') return Number(a.score || 0) - Number(b.score || 0);
+          if (sort === 'name') return String(a.name || '').localeCompare(String(b.name || ''));
+          return new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0);
+        });
+
+        const tbody = document.getElementById('dashTableBody');
+        const empty = document.getElementById('dashEmptyState');
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          tbody.innerHTML = filtered.map((r, idx) => {
+            const pct = Number(r.pct || 0);
+            const badge = pct >= 85
+              ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">Excellent</span>'
+              : pct >= 60
+                ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-siaBlue">Passed</span>'
+                : '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-siaRed-light text-siaRed">Review</span>';
+            const dt = r.submittedAt ? new Date(r.submittedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+            const cleanPhone = String(r.phone || '').replace(/[^0-9]/g, '');
+            const waMsg = encodeURIComponent(`Hello ${r.name || ''}! Your SAY IT AMERICAN Elementary A1→A2 Final Assessment score is ${formatMarks(r.score)}/${formatMarks(r.total || EXAM_QUESTIONS.length * MARKS_PER_QUESTION)} (${pct}%).`);
+            const waHref = cleanPhone ? `https://wa.me/${cleanPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+            return `
+              <tr class="hover:bg-slate-50 transition">
+                <td class="px-4 py-3">
+                  <p class="font-bold text-slate-900">${escapeHtml(r.name || 'Unnamed')}</p>
+                  <p class="text-[11px] text-slate-400 font-mono">${escapeHtml(r.phone || '')}</p>
+                </td>
+                <td class="px-4 py-3 text-slate-600 font-medium">${escapeHtml(r.group || '—')}</td>
+                <td class="px-4 py-3">
+                  <span class="font-black text-siaBlue">${formatMarks(r.score)}/${formatMarks(r.total || EXAM_QUESTIONS.length * MARKS_PER_QUESTION)}</span>
+                  <span class="text-[11px] font-bold text-slate-500 ml-1">(${pct}%)</span>
+                </td>
+                <td class="px-4 py-3 text-xs font-semibold text-slate-600 whitespace-nowrap">V: ${formatMarks(r.vocabScore)}/${formatMarks(EXAM_QUESTIONS.filter(x => x.part === 'vocab').length * MARKS_PER_QUESTION)} &middot; G: ${formatMarks(r.grammarScore)}/${formatMarks(EXAM_QUESTIONS.filter(x => x.part === 'grammar').length * MARKS_PER_QUESTION)}</td>
+                <td class="px-4 py-3 font-mono text-xs text-slate-600">${formatMMSS(Number(r.elapsedSeconds || 0))}</td>
+                <td class="px-4 py-3">${badge}</td>
+                <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(dt)}</td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button type="button" data-view-id="${escapeHtml(r.id || '')}" class="btn-view-rec px-2.5 py-1.5 rounded-lg bg-siaBlue-light hover:bg-blue-100 text-siaBlue font-bold text-xs transition" title="View details">
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-600 font-bold text-xs transition" title="Message on WhatsApp">
+                      <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <button type="button" data-del-id="${escapeHtml(r.id || '')}" class="btn-del-rec px-2.5 py-1.5 rounded-lg bg-siaRed-light hover:bg-red-100 text-siaRed font-bold text-xs transition" title="Delete local record">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+        if (currentDashTab === 'analytics') renderTopicAnalytics();
+      }
+
+      function renderTopicAnalytics() {
+        const wrap = document.getElementById('dashTopicAnalyticsList');
+        if (!dashboardRecords.length) {
+          wrap.innerHTML = '<div class="text-center py-8 text-sm font-semibold text-slate-400">No data yet. Submit at least one exam to see topic analytics.</div>';
+          return;
+        }
+        const agg = {};
+        dashboardRecords.forEach(r => {
+          const topics = r.topics || {};
+          Object.keys(topics).forEach(k => {
+            if (!agg[k]) agg[k] = { name: k, correct: 0, total: 0 };
+            agg[k].correct += Number(topics[k].correct || 0);
+            agg[k].total += Number(topics[k].total || 0);
+          });
+        });
+        const sorted = Object.values(agg)
+          .map(t => ({ ...t, pct: t.total ? Math.round((t.correct / t.total) * 100) : 0 }))
+          .sort((a, b) => a.pct - b.pct);
+        wrap.innerHTML = sorted.map(t => {
+          const bar = t.pct >= 80 ? 'bg-emerald-500' : t.pct >= 60 ? 'bg-siaBlue' : 'bg-siaRed';
+          const textCls = t.pct >= 80 ? 'text-emerald-700' : t.pct >= 60 ? 'text-siaBlue' : 'text-siaRed';
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slate-700 truncate">${escapeHtml(t.name)}</span>
+                <span class="font-black ${textCls} shrink-0">${t.pct}% (${t.correct}/${t.total})</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${bar} rounded-full" style="width: ${t.pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openStudentModal(rec) {
+        document.getElementById('sdmName').textContent = rec.name || 'Student Report';
+        document.getElementById('sdmMeta').textContent = `${rec.phone || ''} ${rec.group ? '· ' + rec.group : ''} · Score: ${formatMarks(rec.score)}/${formatMarks(rec.total || EXAM_QUESTIONS.length * MARKS_PER_QUESTION)} (${rec.pct}%) · Time: ${formatMMSS(Number(rec.elapsedSeconds || 0))}`;
+        const body = document.getElementById('sdmBody');
+        const topics = rec.topics || {};
+        const topicHtml = Object.keys(topics).map(k => {
+          const t = topics[k];
+          const p = t.total ? Math.round((t.correct / t.total) * 100) : 0;
+          const cls = p >= 80 ? 'bg-emerald-100 text-emerald-700' : p >= 60 ? 'bg-blue-100 text-siaBlue' : 'bg-siaRed-light text-siaRed';
+          return `<div class="border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-700 truncate">${escapeHtml(k)}</span><span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${cls}">${t.correct}/${t.total}</span></div>`;
+        }).join('');
+        const ans = rec.answers || {};
+        const wrongItems = EXAM_QUESTIONS.filter(q => (ans[q.num] || null) !== q.answer);
+        const wrongHtml = wrongItems.length === 0
+          ? '<p class="text-sm font-bold text-emerald-600">Perfect score! Zero wrong or unanswered questions.</p>'
+          : wrongItems.map(q => {
+              const ua = ans[q.num] || 'None';
+              const okIdx = LETTERS.indexOf(q.answer);
+              return `<div class="border border-siaRed/20 bg-siaRed-light/30 rounded-xl p-3 text-xs space-y-1">
+                <p class="font-bold text-slate-900">Q${q.num}. ${escapeHtml(q.stem)}</p>
+                <p class="text-slate-600"><span class="font-bold text-siaRed">Student:</span> ${escapeHtml(ua)} &nbsp;|&nbsp; <span class="font-bold text-emerald-700">Correct:</span> ${q.answer}. ${escapeHtml(q.options[okIdx])}</p>
+              </div>`;
+            }).join('');
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3"><p class="text-[10px] font-bold uppercase text-slate-400">Total</p><p class="text-lg font-black text-siaBlue">${formatMarks(rec.score)}/${formatMarks(rec.total || EXAM_QUESTIONS.length * MARKS_PER_QUESTION)} (${rec.pct}%)</p></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3"><p class="text-[10px] font-bold uppercase text-slate-400">Vocabulary</p><p class="text-lg font-black text-slate-900">${formatMarks(rec.vocabScore)}/${formatMarks(EXAM_QUESTIONS.filter(x => x.part === 'vocab').length * MARKS_PER_QUESTION)}</p></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3"><p class="text-[10px] font-bold uppercase text-slate-400">Grammar</p><p class="text-lg font-black text-slate-900">${formatMarks(rec.grammarScore)}/${formatMarks(EXAM_QUESTIONS.filter(x => x.part === 'grammar').length * MARKS_PER_QUESTION)}</p></div>
+          </div>
+          <div><h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Topic Breakdown</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${topicHtml}</div></div>
+          <div><h4 class="text-xs font-extrabold uppercase tracking-wider text-siaRed mb-2">Wrong / Unanswered Questions (${wrongItems.length})</h4><div class="space-y-2">${wrongHtml}</div></div>
+        `;
+        document.getElementById('studentDetailModal').classList.remove('hidden');
+      }
+
+      document.getElementById('btnTeacherPortal').addEventListener('click', () => {
+        const dashVisible = !document.getElementById('viewAdminDashboard').classList.contains('hidden');
+        const loginVisible = !document.getElementById('viewTeacherLogin').classList.contains('hidden');
+        if (dashVisible || loginVisible) {
+          switchView(state.submitted ? 'viewStudentResult' : 'viewStudentStart');
+        } else if (teacherAuthed) {
+          switchView('viewAdminDashboard');
+          refreshDashboardData();
+          renderQuestionEditor();
+        } else {
+          document.getElementById('inputTeacherPass').value = '';
+          document.getElementById('teacherLoginError').classList.add('hidden');
+          switchView('viewTeacherLogin');
+        }
+      });
+
+      document.getElementById('btnTogglePass').addEventListener('click', () => {
+        const inp = document.getElementById('inputTeacherPass');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('btnBackToStudentFromLogin').addEventListener('click', () => {
+        switchView(state.submitted ? 'viewStudentResult' : 'viewStudentStart');
+      });
+
+      document.getElementById('teacherLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('inputTeacherEmail').value.trim();
+        const password = document.getElementById('inputTeacherPass').value;
+        const errorBox = document.getElementById('teacherLoginError');
+        if (!firebaseReady) {
+          errorBox.querySelector('span').textContent = 'Firebase could not start. Refresh the page and try again.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        try {
+          await firebaseAuth.signInWithEmailAndPassword(email, password);
+          teacherAuthed = true;
+          errorBox.classList.add('hidden');
+          switchView('viewAdminDashboard');
+          await refreshDashboardData();
+        } catch (err) {
+          console.error('Teacher sign-in failed:', err);
+          errorBox.querySelector('span').textContent = 'Email or password is incorrect, or Firebase access is not configured.';
+          errorBox.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnDashLogout').addEventListener('click', async () => {
+        teacherAuthed = false;
+        try { if (firebaseAuth) await firebaseAuth.signOut(); } catch (e) {}
+        switchView(state.submitted ? 'viewStudentResult' : 'viewStudentStart');
+      });
+
+      document.getElementById('btnDashRefresh').addEventListener('click', refreshDashboardData);
+      document.getElementById('btnOpenCloudTab').addEventListener('click', () => setDashTab('cloud'));
+      document.querySelectorAll('.dash-tab').forEach(b => b.addEventListener('click', () => setDashTab(b.dataset.dashTab)));
+      document.getElementById('dashSearchInput').addEventListener('input', renderDashboard);
+      document.getElementById('dashStatusFilter').addEventListener('change', renderDashboard);
+      document.getElementById('dashSortSelect').addEventListener('change', renderDashboard);
+
+      document.getElementById('dashTableBody').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('.btn-view-rec');
+        if (viewBtn) {
+          const rec = dashboardRecords.find(r => String(r.id) === viewBtn.dataset.viewId);
+          if (rec) openStudentModal(rec);
+          return;
+        }
+        const delBtn = e.target.closest('.btn-del-rec');
+        if (delBtn) {
+          showToast('Online submissions are protected from deletion in this dashboard.');
+        }
+      });
+
+      document.getElementById('btnCloseSdm').addEventListener('click', () => {
+        document.getElementById('studentDetailModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnDashExportCsv').addEventListener('click', () => {
+        if (!dashboardRecords.length) {
+          showToast('No records to export yet.');
+          return;
+        }
+        const headers = ['Name', 'Phone', 'Group', 'Score', 'Total', 'Percentage', 'Vocab (/50)', 'Grammar (/30)', 'Correct', 'Wrong', 'Unanswered', 'Time (MM:SS)', 'Status', 'Submitted At'];
+        const csvCell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+        const rows = [headers.map(csvCell).join(',')];
+        dashboardRecords.forEach(r => {
+          rows.push([
+            r.name, r.phone, r.group, r.score, r.total || (EXAM_QUESTIONS.length * MARKS_PER_QUESTION), r.pct + '%',
+            r.vocabScore, r.grammarScore, r.correct, r.wrong, r.unanswered,
+            formatMMSS(Number(r.elapsedSeconds || 0)), r.status, r.submittedAt
+          ].map(csvCell).join(','));
+        });
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'SAY_IT_AMERICAN_A1_A2_Results.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('CSV exported!');
+      });
+
+      document.getElementById('btnSaveCloudUrl').addEventListener('click', () => {
+        const val = document.getElementById('inputCloudUrl').value.trim();
+        try { localStorage.setItem(CLOUD_URL_KEY, val); } catch (e) {}
+        showToast(val ? 'Cloud URL saved — testing sync...' : 'Cloud URL cleared (Local mode).');
+        refreshDashboardData();
+      });
+
+      document.getElementById('btnCopyAppsScript').addEventListener('click', () => {
+        const code = document.getElementById('appsScriptCodeBlock').textContent;
+        const done = () => {
+          document.getElementById('copyScriptLabel').textContent = 'Copied!';
+          showToast('Apps Script code copied!');
+          setTimeout(() => document.getElementById('copyScriptLabel').textContent = 'Copy Script', 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(() => fallbackCopyText(code, done));
+        } else {
+          fallbackCopyText(code, done);
+        }
+      });
+
+
+      // === QUESTION EDITOR (Edit, Image Upload/URL, Duplicate, Add, Delete, Download Ready HTML) ===
+      function renumberQuestions() {
+        EXAM_QUESTIONS.forEach((q, idx) => { q.num = idx + 1; });
+      }
+
+      function persistQuestions() {
+        renumberQuestions();
+        try { localStorage.setItem(QUESTIONS_STORAGE_KEY, JSON.stringify(EXAM_QUESTIONS)); } catch (e) {
+          showToast('Storage almost full — try smaller images or download the HTML.');
+        }
+        syncHeaderStats();
+      }
+
+      function syncHeaderStats() {
+        const total = EXAM_QUESTIONS.length;
+        const vocabN = EXAM_QUESTIONS.filter(q => q.part === 'vocab').length;
+        const gramN = EXAM_QUESTIONS.filter(q => q.part === 'grammar').length;
+        const statBoxes = document.querySelectorAll('#viewStudentStart .grid-cols-3 p.font-black');
+        if (statBoxes.length >= 3) {
+          statBoxes[1].textContent = total + ' Qs';
+          statBoxes[2].textContent = formatMarks(total * MARKS_PER_QUESTION) + ' Pts';
+        }
+        const vbBtn = document.querySelector('[data-jump="part-vocab"]');
+        if (vbBtn) vbBtn.textContent = `PART 1 – VOCABULARY (${vocabN} Qs)`;
+        const gmBtn = document.querySelector('[data-jump="part-grammar"]');
+        if (gmBtn) gmBtn.textContent = `PART 2 – GRAMMAR (${gramN} Qs)`;
+        const badge = document.getElementById('editorCountBadge');
+        if (badge) badge.textContent = `${total} Qs`;
+      }
+
+      function renderQuestionEditor() {
+        syncHeaderStats();
+        const qStr = (document.getElementById('editorSearchInput').value || '').trim().toLowerCase();
+        const partF = document.getElementById('editorPartFilter').value;
+        const wrap = document.getElementById('editorQuestionList');
+
+        const indexed = EXAM_QUESTIONS.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+          if (partF === 'vocab' && q.part !== 'vocab') return false;
+          if (partF === 'grammar' && q.part !== 'grammar') return false;
+          if (partF === 'with_image' && !q.image) return false;
+          if (qStr) {
+            const hay = `${q.num} ${q.session} ${q.stem} ${(q.options || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(qStr)) return false;
+          }
+          return true;
+        });
+
+        if (!indexed.length) {
+          wrap.innerHTML = '<div class="text-center py-8 text-sm font-semibold text-slate-400">No matching questions found.</div>';
+          return;
+        }
+
+        wrap.innerHTML = indexed.map(({ q, idx }) => `
+          <div class="rounded-3xl border-2 border-slate-200 hover:border-siaBlue/40 bg-white shadow-sm p-4 sm:p-5 space-y-3.5 transition" data-inline-idx="${idx}">
+            <!-- Top Toolbar: Number + Part + Topic + Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+                <span class="w-8 h-8 rounded-xl bg-siaBlue-light text-siaBlue font-black text-xs flex items-center justify-center shrink-0">${q.num}</span>
+                <select data-ie-field="part" data-ie-idx="${idx}" class="ie-input bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-extrabold text-siaBlue outline-none focus:border-siaBlue">
+                  <option value="vocab" ${q.part === 'vocab' ? 'selected' : ''}>Vocab</option>
+                  <option value="grammar" ${q.part === 'grammar' ? 'selected' : ''}>Grammar</option>
+                </select>
+                <input type="text" data-ie-field="session" data-ie-idx="${idx}" value="${escapeHtml(q.session)}" placeholder="Topic / Session" class="ie-input flex-1 min-w-[140px] max-w-[260px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-700 outline-none focus:border-siaBlue focus:bg-white">
+                <label class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 shrink-0">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Correct Answer:</span>
+                  <select data-ie-correct-sel="${idx}" class="ie-correct-sel bg-white border border-emerald-300 rounded-md px-1.5 py-0.5 text-xs font-black text-emerald-800 outline-none cursor-pointer focus:border-emerald-600">
+                    ${LETTERS.map(l => `<option value="${l}" ${q.answer === l ? 'selected' : ''}>${l}</option>`).join('')}
+                  </select>
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" data-ie-move="-1" data-ie-idx="${idx}" class="btn-ie-move px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition" title="Move up"><i class="fa-solid fa-arrow-up"></i></button>
+                <button type="button" data-ie-move="1" data-ie-idx="${idx}" class="btn-ie-move px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition" title="Move down"><i class="fa-solid fa-arrow-down"></i></button>
+                <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-siaBlue-light hover:bg-blue-100 text-siaBlue text-xs font-bold transition inline-flex items-center gap-1" title="Upload image">
+                  <i class="fa-regular fa-image"></i>
+                  <span class="hidden sm:inline">${q.image ? 'Change' : 'Image'}</span>
+                  <input type="file" accept="image/*" data-ie-imgfile="${idx}" class="ie-imgfile hidden">
+                </label>
+                <button type="button" data-ed-dup="${idx}" class="btn-ed-dup px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition" title="Duplicate question">
+                  <i class="fa-regular fa-copy"></i> <span class="hidden sm:inline">Duplicate</span>
+                </button>
+                <button type="button" data-ed-del="${idx}" class="btn-ed-del px-2.5 py-1.5 rounded-lg bg-siaRed-light hover:bg-red-100 text-siaRed text-xs font-bold transition" title="Delete question">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Editable Question Stem -->
+            <div>
+              <textarea rows="2" data-ie-field="stem" data-ie-idx="${idx}" placeholder="Type question text..." class="ie-input w-full bg-slate-50/70 hover:bg-slate-50 focus:bg-white border border-slate-200 focus:border-siaBlue rounded-2xl px-3.5 py-2.5 text-sm sm:text-base font-bold text-slate-900 leading-snug outline-none resize-y transition">${escapeHtml(q.stem)}</textarea>
+            </div>
+
+            <!-- Optional Inline Image Preview & URL -->
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-link text-slate-300 text-xs"></i>
+                <input type="url" data-ie-imgurl="${idx}" value="${escapeHtml(q.image && !q.image.startsWith('data:') ? q.image : '')}" placeholder="Optional: paste image URL (https://...) or click Image above to upload" class="ie-imgurl flex-1 bg-transparent border-b border-dashed border-slate-200 focus:border-siaBlue px-1 py-0.5 text-[11px] font-mono text-slate-600 outline-none">
+                ${q.image ? `<button type="button" data-ie-rmimg="${idx}" class="btn-ie-rmimg text-[11px] font-bold text-siaRed hover:underline shrink-0">Remove image</button>` : ''}
+              </div>
+              ${q.image ? `<div class="rounded-2xl border border-slate-200 bg-slate-50 p-2 text-center"><img src="${escapeHtml(q.image)}" alt="Q${q.num}" class="max-h-56 max-w-full mx-auto rounded-xl object-contain bg-white"></div>` : ''}
+            </div>
+
+            <!-- Inline Editable 2x2 Options (click letter chip to set Correct Answer!) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${(q.options || ['', '', '', '']).map((optText, oIdx) => {
+                const letter = LETTERS[oIdx];
+                const isCorrect = q.answer === letter;
+                return `
+                  <div class="flex items-center gap-2 p-2 rounded-2xl border-2 transition ${isCorrect ? 'border-emerald-500 bg-emerald-50/70' : 'border-slate-200 bg-white focus-within:border-siaBlue'}">
+                    <button type="button" data-ie-correct="${letter}" data-ie-idx="${idx}" title="Click to mark ${letter} as correct answer" class="btn-ie-correct w-7 h-7 rounded-lg font-black text-xs flex items-center justify-center shrink-0 transition ${isCorrect ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-700'}">${letter}</button>
+                    <input type="text" data-ie-opt="${oIdx}" data-ie-idx="${idx}" value="${escapeHtml(optText)}" placeholder="Option ${letter}" class="ie-opt flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-semibold text-slate-800 outline-none">
+                    ${isCorrect
+                      ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shrink-0"><i class="fa-solid fa-check mr-0.5"></i>Correct</span>'
+                      : `<button type="button" data-ie-correct="${letter}" data-ie-idx="${idx}" class="btn-ie-correct px-2 py-0.5 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-500 hover:text-emerald-700 text-[10px] font-bold shrink-0 transition">Set Correct</button>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Live auto-save listeners for inline WYSIWYG editing
+      const edList = document.getElementById('editorQuestionList');
+      edList.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t.classList.contains('ie-input')) {
+          const i = parseInt(t.dataset.ieIdx, 10);
+          const f = t.dataset.ieField;
+          if (!Number.isNaN(i) && EXAM_QUESTIONS[i]) {
+            EXAM_QUESTIONS[i][f] = t.value;
+            if (f === 'part') EXAM_QUESTIONS[i].partTitle = t.value === 'vocab' ? 'PART 1 – VOCABULARY' : 'PART 2 – GRAMMAR';
+            persistQuestions();
+          }
+        } else if (t.classList.contains('ie-opt')) {
+          const i = parseInt(t.dataset.ieIdx, 10);
+          const o = parseInt(t.dataset.ieOpt, 10);
+          if (!Number.isNaN(i) && !Number.isNaN(o) && EXAM_QUESTIONS[i]) {
+            EXAM_QUESTIONS[i].options[o] = t.value;
+            persistQuestions();
+          }
+        }
+      });
+
+      edList.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.classList.contains('ie-correct-sel')) {
+          const i = parseInt(t.dataset.ieCorrectSel, 10);
+          if (EXAM_QUESTIONS[i]) {
+            EXAM_QUESTIONS[i].answer = t.value;
+            persistQuestions();
+            renderQuestionEditor();
+            showToast(`Q${EXAM_QUESTIONS[i].num} correct answer set to ${t.value}`);
+          }
+          return;
+        }
+        if (t.classList.contains('ie-input') && t.dataset.ieField === 'part') {
+          const i = parseInt(t.dataset.ieIdx, 10);
+          if (EXAM_QUESTIONS[i]) {
+            EXAM_QUESTIONS[i].part = t.value;
+            EXAM_QUESTIONS[i].partTitle = t.value === 'vocab' ? 'PART 1 – VOCABULARY' : 'PART 2 – GRAMMAR';
+            persistQuestions();
+          }
+        } else if (t.classList.contains('ie-imgurl')) {
+          const i = parseInt(t.dataset.ieImgurl, 10);
+          if (EXAM_QUESTIONS[i]) {
+            const val = t.value.trim();
+            if (val) EXAM_QUESTIONS[i].image = val;
+            else if (EXAM_QUESTIONS[i].image && !EXAM_QUESTIONS[i].image.startsWith('data:')) delete EXAM_QUESTIONS[i].image;
+            persistQuestions();
+            renderQuestionEditor();
+          }
+        } else if (t.classList.contains('ie-imgfile')) {
+          const i = parseInt(t.dataset.ieImgfile, 10);
+          const file = t.files && t.files[0];
+          if (!file || !EXAM_QUESTIONS[i]) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 900;
+              const scale = img.width > maxW ? (maxW / img.width) : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              EXAM_QUESTIONS[i].image = canvas.toDataURL('image/jpeg', 0.82);
+              persistQuestions();
+              renderQuestionEditor();
+              showToast(`Image attached to Q${EXAM_QUESTIONS[i].num}!`);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      edList.addEventListener('click', (e) => {
+        const corBtn = e.target.closest('.btn-ie-correct');
+        if (corBtn) {
+          const i = parseInt(corBtn.dataset.ieIdx, 10);
+          if (EXAM_QUESTIONS[i]) {
+            EXAM_QUESTIONS[i].answer = corBtn.dataset.ieCorrect;
+            persistQuestions();
+            renderQuestionEditor();
+            showToast(`Q${EXAM_QUESTIONS[i].num} correct answer set to ${corBtn.dataset.ieCorrect}`);
+          }
+          return;
+        }
+        const rmImgBtn = e.target.closest('.btn-ie-rmimg');
+        if (rmImgBtn) {
+          const i = parseInt(rmImgBtn.dataset.ieRmimg, 10);
+          if (EXAM_QUESTIONS[i]) {
+            delete EXAM_QUESTIONS[i].image;
+            persistQuestions();
+            renderQuestionEditor();
+            showToast('Image removed.');
+          }
+          return;
+        }
+        const moveBtn = e.target.closest('.btn-ie-move');
+        if (moveBtn) {
+          const i = parseInt(moveBtn.dataset.ieIdx, 10);
+          const dir = parseInt(moveBtn.dataset.ieMove, 10);
+          const j = i + dir;
+          if (j >= 0 && j < EXAM_QUESTIONS.length) {
+            const tmp = EXAM_QUESTIONS[i];
+            EXAM_QUESTIONS[i] = EXAM_QUESTIONS[j];
+            EXAM_QUESTIONS[j] = tmp;
+            persistQuestions();
+            renderQuestionEditor();
+          }
+          return;
+        }
+      });
+
+            let currentEditImageData = '';
+      function setQeImagePreview(src) {
+        currentEditImageData = src || '';
+        const wrap = document.getElementById('qeImagePreviewWrap');
+        const img = document.getElementById('qeImagePreview');
+        const rm = document.getElementById('btnQeRemoveImage');
+        if (currentEditImageData) {
+          img.src = currentEditImageData;
+          wrap.classList.remove('hidden');
+          rm.classList.remove('hidden');
+        } else {
+          img.src = '';
+          wrap.classList.add('hidden');
+          rm.classList.add('hidden');
+        }
+      }
+
+      function openQuestionModal(idx) {
+        const isNew = idx === -1;
+        document.getElementById('qeIndex').value = String(idx);
+        document.getElementById('qeModalTitle').textContent = isNew ? 'Add New Question' : `Edit Question #${EXAM_QUESTIONS[idx].num}`;
+        const q = isNew
+          ? { part: 'vocab', session: 'Session 1 – Jobs', stem: '', options: ['', '', '', ''], answer: 'A', image: '' }
+          : EXAM_QUESTIONS[idx];
+        document.getElementById('qePart').value = q.part || 'vocab';
+        document.getElementById('qeSession').value = q.session || '';
+        document.getElementById('qeStem').value = q.stem || '';
+        document.getElementById('qeOptA').value = (q.options && q.options[0]) || '';
+        document.getElementById('qeOptB').value = (q.options && q.options[1]) || '';
+        document.getElementById('qeOptC').value = (q.options && q.options[2]) || '';
+        document.getElementById('qeOptD').value = (q.options && q.options[3]) || '';
+        document.querySelectorAll('input[name="qeCorrect"]').forEach(r => { r.checked = (r.value === (q.answer || 'A')); });
+        document.getElementById('qeImageFile').value = '';
+        document.getElementById('qeImageUrl').value = (q.image && !q.image.startsWith('data:')) ? q.image : '';
+        setQeImagePreview(q.image || '');
+        document.getElementById('questionEditModal').classList.remove('hidden');
+      }
+
+      document.getElementById('editorSearchInput').addEventListener('input', renderQuestionEditor);
+      document.getElementById('editorPartFilter').addEventListener('change', renderQuestionEditor);
+      document.getElementById('btnPreviewExamLive').addEventListener('click', () => {
+        state.student = { name: state.student.name || 'Teacher Preview', phone: state.student.phone || '0000', group: 'Preview' };
+        document.getElementById('barStudentName').textContent = state.student.name;
+        renderExamQuestions();
+        switchView('viewStudentExam');
+        showToast('Previewing live exam with your latest edits!');
+      });
+      document.getElementById('btnAddNewQuestion').addEventListener('click', () => openQuestionModal(-1));
+      document.getElementById('btnCloseQeModal').addEventListener('click', () => document.getElementById('questionEditModal').classList.add('hidden'));
+      document.getElementById('btnCancelQe').addEventListener('click', () => document.getElementById('questionEditModal').classList.add('hidden'));
+      document.getElementById('btnQeRemoveImage').addEventListener('click', () => {
+        document.getElementById('qeImageFile').value = '';
+        document.getElementById('qeImageUrl').value = '';
+        setQeImagePreview('');
+      });
+
+      document.getElementById('qeImageUrl').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) setQeImagePreview(val);
+        else if (!document.getElementById('qeImageFile').files.length) setQeImagePreview('');
+      });
+
+      document.getElementById('qeImageFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.82);
+            document.getElementById('qeImageUrl').value = '';
+            setQeImagePreview(compressed);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('questionEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idx = parseInt(document.getElementById('qeIndex').value, 10);
+        const checked = document.querySelector('input[name="qeCorrect"]:checked');
+        const part = document.getElementById('qePart').value;
+        const obj = {
+          num: idx === -1 ? EXAM_QUESTIONS.length + 1 : EXAM_QUESTIONS[idx].num,
+          part,
+          partTitle: part === 'vocab' ? 'PART 1 – VOCABULARY' : 'PART 2 – GRAMMAR',
+          session: document.getElementById('qeSession').value.trim(),
+          stem: document.getElementById('qeStem').value.trim(),
+          options: [
+            document.getElementById('qeOptA').value.trim(),
+            document.getElementById('qeOptB').value.trim(),
+            document.getElementById('qeOptC').value.trim(),
+            document.getElementById('qeOptD').value.trim()
+          ],
+          answer: checked ? checked.value : 'A'
+        };
+        if (currentEditImageData) obj.image = currentEditImageData;
+        if (idx === -1) {
+          EXAM_QUESTIONS.push(obj);
+          showToast('New question added!');
+        } else {
+          EXAM_QUESTIONS[idx] = obj;
+          showToast('Question updated!');
+        }
+        persistQuestions();
+        document.getElementById('questionEditModal').classList.add('hidden');
+        renderQuestionEditor();
+      });
+
+      document.getElementById('editorQuestionList').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.btn-ed-edit');
+        if (editBtn) {
+          openQuestionModal(parseInt(editBtn.dataset.edEdit, 10));
+          return;
+        }
+        const dupBtn = e.target.closest('.btn-ed-dup');
+        if (dupBtn) {
+          const i = parseInt(dupBtn.dataset.edDup, 10);
+          const copy = JSON.parse(JSON.stringify(EXAM_QUESTIONS[i]));
+          EXAM_QUESTIONS.splice(i + 1, 0, copy);
+          persistQuestions();
+          renderQuestionEditor();
+          showToast(`Question duplicated as Q${i + 2}!`);
+          return;
+        }
+        const delBtn = e.target.closest('.btn-ed-del');
+        if (delBtn) {
+          if (EXAM_QUESTIONS.length <= 1) {
+            showToast('Exam must keep at least 1 question.');
+            return;
+          }
+          const i = parseInt(delBtn.dataset.edDel, 10);
+          EXAM_QUESTIONS.splice(i, 1);
+          persistQuestions();
+          renderQuestionEditor();
+          showToast('Question deleted.');
+        }
+      });
+
+      document.getElementById('btnResetQuestions').addEventListener('click', () => {
+        EXAM_QUESTIONS = JSON.parse(JSON.stringify(DEFAULT_EXAM_QUESTIONS));
+        try { localStorage.removeItem(QUESTIONS_STORAGE_KEY); } catch (e) {}
+        syncHeaderStats();
+        renderQuestionEditor();
+        showToast('Questions reset to original 160.');
+      });
+
+      document.getElementById('btnDownloadUpdatedHtml').addEventListener('click', () => {
+        const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const jsonStr = JSON.stringify(EXAM_QUESTIONS);
+        const updated = docHtml.replace(
+          /const DEFAULT_EXAM_QUESTIONS = \[.*?\];/s,
+          () => 'const DEFAULT_EXAM_QUESTIONS = ' + jsonStr + ';'
+        );
+        const blob = new Blob([updated], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Downloaded updated index.html ready for GitHub!');
+      });
+
+      syncHeaderStats();
+
+      function fallbackCopyText(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+    });
+  </script>
+</body>
+</html>
